@@ -1689,6 +1689,14 @@ body::before {
   margin-inline: auto;
 }
 
+/* A lone clip, centred and sized like one tile of .clip-grid--2:
+   (660px - 18px gap) / 2. */
+.clip-grid--1 {
+  grid-template-columns: 1fr;
+  max-width: 321px;
+  margin-inline: auto;
+}
+
 /* The shape applies to every tile in the grid, not just the ones that already
    hold a clip: a 4:3 placeholder beside a 1:1 video would leave the row ragged
    while a panel is half filled. Two classes beats the (0,1,0) of .media--clip
