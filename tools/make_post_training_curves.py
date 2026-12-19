@@ -66,11 +66,11 @@ def build(c, d):
     step, ys = d["step"], d[c["key"]]
     fx = lambda s: X0 + s / S_MAX * (X1 - X0)
     fy = lambda v: Y_BOT - v / float(c["ymax"]) * (Y_BOT - Y_TOP)
-    last = {n: sum(v for s, v in zip(step, ys[n]) if s >= 14000) / sum(s >= 14000 for s in step) for n in ys}
+    last = {n: ys[n][-1] for n in ys}      # the label names the point the line ends on
     L = ['<svg class="chart chart--sm chart--play chart--%s" viewBox="0 0 %d %d" role="img" aria-labelledby="%sTitle %sDesc">'
          % (c["id"], VB_W, VB_H, c["id"], c["id"]),
          '  <title id="%sTitle">%s</title>' % (c["id"], c["title"]),
-         '  <desc id="%sDesc">At step 100, %s for PT and %s for LST+PT. Averaged over the last 1,000 of 15,000 steps, %s and %s.</desc>'
+         '  <desc id="%sDesc">At step 100, %s for PT and %s for LST+PT. At step 15,000, %s and %s.</desc>'
          % ((c["id"],) + tuple(c["fmt"] % ys[n][0] for n, _ in SERIES) + tuple(c["end"] % last[n] for n, _ in SERIES)),
          '  <defs>',
          '    <linearGradient id="%sLine" gradientUnits="userSpaceOnUse" x1="%d" y1="0" x2="%d" y2="0">' % (c["id"], X0, X1),
