@@ -2450,6 +2450,83 @@ body::before {
   stroke-width: 2.5;
 }
 
+/* Training curves: two runs per plot, each logged pass thin behind its own
+   running mean, and a magnified corner. Strokes are keyed per chart for the
+   same reason the bars are. */
+.chart .run {
+  fill: none;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chart .run--gt { stroke: #9AA2B1; }
+.chart--ptErr .run--ours { stroke: url(#ptErrLine); }
+.chart--ptWithin .run--ours { stroke: url(#ptWithinLine); }
+
+.chart .run--raw {
+  stroke-width: 1;
+  stroke-opacity: 0.32;
+}
+
+.chart .mark {
+  stroke: var(--paper);
+  stroke-width: 2;
+}
+
+.chart .mark--gt { fill: #9AA2B1; }
+.chart .mark--ours { fill: var(--teal); }
+.chart .val.val--start { text-anchor: start; }
+.chart .val.val--end { text-anchor: end; }
+
+.chart .zoom-box {
+  fill: var(--paper);
+  stroke: #CFD4DC;
+}
+
+.chart .zoom-src {
+  fill: none;
+  stroke: var(--mute);
+}
+
+.chart .zoom-tie {
+  fill: none;
+  stroke: var(--mute);
+  stroke-dasharray: 3 4;
+}
+
+.chart .tick--zoom { font-size: 10.5px; }
+.chart .tick--start { text-anchor: start; }
+
+/* Three charts abreast. Their viewBoxes are drawn at column width, so the type
+   stays at its nominal size; below that they stack instead of shrinking. */
+.chart-row--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.chart-row--3 .chart { min-width: 0; }
+
+.chart-col__title {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* The shared caption points at the charts by position, which changes when they stack. */
+.when-stack { display: none; }
+
+@media (max-width: 1080px) {
+  .chart-row--3 {
+    grid-template-columns: minmax(0, 480px);
+    justify-content: center;
+  }
+
+  .when-row { display: none; }
+  .when-stack { display: inline; }
+}
+
 /* The baseline the curve is measured against, drawn like the GT bars: present,
    clearly secondary. */
 .chart .gtline {

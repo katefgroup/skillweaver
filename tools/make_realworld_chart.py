@@ -33,12 +33,13 @@ HOLD = 0.18
 D_GT, D_OURS = 0.0, RISE + HOLD
 LABEL = RISE * 0.7
 
-VB_W, VB_H = 620, 322
-PAD_L, PAD_R = 56, 14
-Y_TOP, Y_BOT = 44, 254
-Y_MAX = 108
+# Same box and baseline as make_post_training_curves.py: the three sit in one row.
+VB_W, VB_H = 372, 312
+PAD_L, PAD_R = 44, 6
+Y_TOP, Y_BOT = 46, 258
+Y_MAX = 100
 GRID = (0, 25, 50, 75, 100)
-BAR_W, BAR_GAP = 60, 10
+BAR_W, BAR_GAP = 38, 6
 
 X0, X1 = PAD_L, VB_W - PAD_R
 
@@ -96,7 +97,7 @@ def build(band, methods, gt, ours):
          '  </defs>',
          '  <g class="legend">']
     for x, cls, label in ((X0, "bar--gt", methods[0]),
-                          (X0 + 120, "bar--ours", methods[1])):
+                          (X0 + 84, "bar--ours", methods[1])):
         L += ['    <rect class="bar %s" x="%d" y="12" width="13" height="13" '
               'rx="3" />' % (cls, x),
               '    <text class="key" x="%d" y="23">%s</text>' % (x + 20, label)]
@@ -106,9 +107,9 @@ def build(band, methods, gt, ours):
         L += ['    <line class="%s" x1="%d" y1="%.1f" x2="%d" y2="%.1f" />'
               % ("axis" if v == 0 else "rule", X0, y, X1, y),
               '    <text class="tick" x="%d" y="%.1f">%d</text>'
-              % (X0 - 10, y + 4, v)]
+              % (X0 - 7, y + 4, v)]
     L += ['  </g>',
-          '  <text class="ylab" transform="translate(16 %.1f) rotate(-90)">'
+          '  <text class="ylab" transform="translate(12 %.1f) rotate(-90)">'
           'Success rate (%%)</text>' % ((Y_TOP + Y_BOT) / 2),
           '  <g class="bars">']
     for i, name in enumerate(band):
@@ -128,12 +129,11 @@ def build(band, methods, gt, ours):
                      'style="--d:%.2fs">%s</text>'
                      % (cls.replace("bar--", "val--"), x + BAR_W / 2, top - 12,
                         d + LABEL, v))
-        L.append('      <text class="xlab" x="%.1f" y="%d">%s</text>'
-                 % (gx + group_w / 2, Y_BOT + 24, name))
+        for k, word in enumerate(name.split()):
+            L.append('      <text class="xlab" x="%.1f" y="%d">%s</text>'
+                     % (gx + group_w / 2, Y_BOT + 20 + 15 * k, word))
         L.append('    </g>')
     L += ['  </g>',
-          '  <text class="atitle" x="%.1f" y="%d">Real-world scenario</text>'
-          % ((X0 + X1) / 2, Y_BOT + 50),
           '</svg>']
     return "\n".join("        " + s for s in L)
 
