@@ -2062,6 +2062,56 @@ body::before {
   margin-top: 0;
 }
 
+/* Scripted and NIS on one asset from one starting pose, side by side
+   (tools/make_pick_clips.py). */
+.pick-pair__clips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.pick-pair__who {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin-bottom: 6px;
+}
+
+.pick-pair__who--nis {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.pick-pair .media--video {
+  aspect-ratio: 1;
+}
+
+/* Three pairs to a row, each pair two clips wide. */
+.pick-title {
+  font-size: 1rem;
+  margin: 34px 0 12px;
+}
+
+.clip-grid.pick-pairs {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px 30px;
+}
+
+@media (max-width: 960px) {
+  .clip-grid.pick-pairs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .clip-grid.pick-pairs {
+    grid-template-columns: 1fr;
+  }
+}
+
 .clip__cap {
   font-family: var(--mono);
   font-size: 0.72rem;
