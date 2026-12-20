@@ -25,6 +25,9 @@ gradient for the accepted path.
   w/o Verifier, w/ Rollout   standard MCTS: every new node is rolled out to a
                              terminal state, the outcome is backed up and the
                              rollout thrown away -- each step costs a full chain.
+                             A rollout that succeeds is only a value: the search
+                             ends when the tree itself reaches a terminal success
+                             (rollout_mode=standard_rollout in tree_search/mcts.py).
 
 Each loops on its own clock (they are not time-matched); what each costs per
 successful trajectory is the label it ends on, read from the paper.
@@ -70,6 +73,7 @@ ROOT_XY = (X[0], 105)
 EXEC, VERDICT = 0.8, 0.6               # one skill execution, its verdict landing VERDICT in
 SEL, BACK = 0.45, 0.5                  # selection token down, value token up
 R_ROLL = 4.5                           # rollout nodes are smaller: simulated, then discarded
+ROLL, ROLL_V = 0.5, 0.45               # one rollout step, its terminal verdict; quicker, there are so many
 
 
 # ----------------------------------------------------------------------------
@@ -303,14 +307,14 @@ def build_uniform(seconds):
 # (iii) w/o Verifier, w/ Rollout
 # ----------------------------------------------------------------------------
 def rollout(ck, uid, start, steps, ok, t0, t_gone):
-    """Execute the downstream skills from `start` to depth 4, one EXEC each: small
+    """Execute the downstream skills from `start` to depth 4, one ROLL each: small
     dashed nodes along the node's own row, the terminal judged. Discarded at
-    t_gone unless it is the successful one (t_gone None)."""
+    t_gone whatever the outcome: it only ever yields a value."""
     x0, y = start
     xs = [x for x in X if x > x0][:steps]
     out, prev = [], x0
     for k, x in enumerate(xs):
-        t_in = t0 + k * EXEC
+        t_in = t0 + k * ROLL
         last = k == len(xs) - 1
         g = (f'<path d="M{f(prev + (R if k == 0 else R_ROLL))},{f(y)} L{f(x - R_ROLL)},{f(y)}" stroke="{NODE_STROKE}" '
              f'stroke-width="1.3" stroke-dasharray="2.5 3.5" stroke-linecap="round" fill="none"/>'
@@ -325,67 +329,63 @@ def rollout(ck, uid, start, steps, ok, t0, t_gone):
             g += (f'<circle cx="{f(x)}" cy="{f(y)}" r="{R_ROLL}" fill="{NODE_FILL}" stroke="{col}" '
                   f'stroke-width="1.5"/>' + glyph)
         el = sa.El(f"{uid}-{k}", "g", children=[g])
-        el.track("o", ck.appear(t_in, dur=0.25) if t_gone is None else ck.window(t_in, t_gone))
-        out.append(el)
+        out.append(el.track("o", ck.window(t_in, t_gone)))
         prev = x
-    return out, [(x, y) for x in xs]
+    return out
 
 
 def build_rollout(seconds):
     P = "va-r"
-    tree = Tree({"A": (110, 65), "A2": (110, 150), "B2": (190, 30), "B": (190, 100), "E": (190, 150)},
-                {"A": "R", "A2": "R", "B": "A", "B2": "A", "E": "A2"})
-    depth = {"A": 1, "A2": 1, "B": 2, "B2": 2, "E": 2}
-    # (parent, children in execution order with their rollout outcome). All zero
-    # so far means the next pick is uniform too; the E rollout finally succeeds.
+    tree = Tree({"A": (110, 62), "A2": (110, 145), "B2": (190, 32), "B": (190, 82), "E": (190, 128), "E2": (190, 178),
+                 "F": (270, 128), "F2": (270, 178), "G": (350, 128), "G2": (350, 178)},
+                {"A": "R", "A2": "R", "B": "A", "B2": "A", "E": "A2", "E2": "A2", "F": "E", "F2": "E",
+                 "G": "F", "G2": "F"})
+    depth = {"A": 1, "A2": 1, "B": 2, "B2": 2, "E": 2, "E2": 2, "F": 3, "F2": 3, "G": 4, "G2": 4}
+    # (parent, children in execution order with their outcome). While every outcome
+    # is zero the next pick is a guess; E's rollout succeeds, which is a value and
+    # not a trajectory, so the tree still has to be grown along it to depth 4.
     plan = [("R", [("A", False), ("A2", False)]),
             ("A", [("B2", False), ("B", False)]),
-            ("A2", [("E", True)])]
-    edges, nodes, tokens, rolls, chips = [], [], [], [], []
-    t = 0.5
-    events = []
+            ("A2", [("E", True), ("E2", False)]),
+            ("E", [("F", True), ("F2", False)]),
+            ("F", [("G", True), ("G2", False)])]
+    win = ["R", "A2", "E", "F", "G"]
+    t, events = 0.5, []
     for parent, kids in plan:
         if parent != "R":
             events.append(("sel", parent, t - 0.05))
         for child, ok in kids:
             steps = 4 - depth[child]
-            t_exec = t
-            t_roll = t + EXEC
-            t_term = t_roll + (steps - 1) * EXEC + VERDICT
-            events.append(("child", parent, child, ok, t_exec, t_roll, t_term))
-            if ok:
-                t_glow = t_term + 0.25
-                break
-            t = t_term + 0.1 + BACK + 0.1
-        else:
-            t += SEL
-            continue
-        break
+            if steps:
+                t_term = t + EXEC + (steps - 1) * ROLL + ROLL_V
+                events.append(("child", parent, child, ok, t, t_term))
+                t = t_term + 0.1 + BACK + 0.1
+            else:
+                events.append(("child", parent, child, ok, t, t + VERDICT))
+                t += EXEC
+        t += SEL
+    t_glow = events[-1][-1] + 0.35
     ck = Clock(t_glow + 4.3)
-    win_nodes = ["R", "A2", "E"]
     dim = (t_glow, 0.35)
-    win_tail = []
+    edges, nodes, tokens, rolls, chips = [], [], [], [], []
     for ev in events:
         if ev[0] == "sel":
             tokens.append(token(ck, f"{P}-sel-{ev[1]}", tree.path(ev[1]), ev[2]))
             continue
-        _, parent, child, ok, t_exec, t_roll, t_term = ev
-        keep = child in win_nodes
-        edges.append(edge(ck, f"{P}-e-{child}", tree.pos[parent], tree.pos[child], t_exec, t_exec + VERDICT,
-                          dim=None if keep else dim))
-        nodes.append(node(ck, f"{P}-{child}", *tree.pos[child], "unknown", t_exec + 0.3, t_exec + VERDICT,
-                          None, dim=None if keep else dim))
+        _, parent, child, ok, t_exec, t_term = ev
+        d = None if child in win else dim
         steps = 4 - depth[child]
-        t_gone = None if ok else t_term + 0.1 + BACK
-        chain, pts = rollout(ck, f"{P}-roll-{child}", tree.pos[child], steps, ok, t_roll, t_gone)
-        rolls += chain
-        if ok:
-            win_tail = pts
-        else:
-            tokens.append(token(ck, f"{P}-up-{child}", tree.path(child), t_term + 0.1 + BACK, up=True))
-            chips.append(value_chip(ck, f"{P}-val-{child}", *tree.pos[child], "0", ROSE,
-                                    t_term + 0.1 + BACK, dim=None if keep else dim))
-    pts = [tree.pos[k] for k in win_nodes] + win_tail
+        edges.append(edge(ck, f"{P}-e-{child}", tree.pos[parent], tree.pos[child], t_exec, t_exec + VERDICT, dim=d))
+        nodes.append(node(ck, f"{P}-{child}", *tree.pos[child], "unknown" if steps else "ok" if ok else "fail",
+                          t_exec + 0.3, t_exec + VERDICT, None, dim=d))
+        if not steps:
+            continue
+        t_up = t_term + 0.1 + BACK
+        rolls += rollout(ck, f"{P}-roll-{child}", tree.pos[child], steps, ok, t_exec + EXEC, t_up)
+        tokens.append(token(ck, f"{P}-up-{child}", tree.path(child), t_up, up=True))
+        chips.append(value_chip(ck, f"{P}-val-{child}", *tree.pos[child], "1" if ok else "0", TEAL if ok else ROSE,
+                                t_up, dim=d))
+    pts = [tree.pos[k] for k in win]
     els = ([sa.gradient("vaWinR", pts[0][0], pts[-1][0])] + edges + rolls + tokens + [root()] + nodes + chips
            + finish(ck, P, tree, pts, t_glow, "vaWinR", seconds))
     return ck, els
@@ -514,7 +514,8 @@ ANIMS = [("v", "w/ Verifier, w/o Rollout", "verifier scores each new node &middo
           "from the frontier, and only terminal steps reveal whether a branch worked."),
          ("r", "w/o Verifier, w/ Rollout", "every new node rolled out to the end &middot; outcome backed up",
           "Rollout-based search: every new node is rolled out through the remaining skills to a terminal "
-          "state, the outcome is backed up and the rollout discarded, until a rollout finally succeeds.")]
+          "state, the outcome is backed up and the rollout discarded; the search ends only when the tree itself "
+          "reaches a successful terminal step.")]
 
 
 def html_block(anims, ks, search, cols, rows):

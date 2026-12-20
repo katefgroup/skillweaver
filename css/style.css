@@ -4010,7 +4010,7 @@ td b {
 }
 .ver-anim--v .va { animation-duration: 14.45s; }
 .ver-anim--u .va { animation-duration: 19.25s; }
-.ver-anim--r .va { animation-duration: 21.35s; }
+.ver-anim--r .va { animation-duration: 27.95s; }
 
 .ver-anim .va-glow {
   filter: drop-shadow(0 0 7px rgba(255, 176, 32, 0.4));
@@ -4904,400 +4904,692 @@ td b {
   96.364% { opacity: 0; }
   100% { opacity: 0; }
 }
-#va-r-e-A { animation-name: va-r-e-A; stroke-dasharray: 80.377 80.377; opacity: 0.35; stroke-dashoffset: 0; stroke: #39424F; }
+#va-r-e-A { animation-name: va-r-e-A; stroke-dasharray: 82.272 82.272; opacity: 0.35; stroke-dashoffset: 0; stroke: #39424F; }
 @keyframes va-r-e-A {
-  0% { opacity: 0; stroke-dashoffset: 80.377; stroke: #FFB020; }
-  2.342% { opacity: 0; stroke-dashoffset: 80.377; }
-  2.576% { opacity: 1; }
-  4.45% { stroke-dashoffset: 0; }
-  5.152% { stroke: #FFB020; }
-  7.026% { stroke: #39424F; }
-  79.859% { opacity: 1; }
-  82.201% { opacity: 0.35; }
-  93.443% { opacity: 0.35; }
-  96.721% { opacity: 0; }
+  0% { opacity: 0; stroke-dashoffset: 82.272; stroke: #FFB020; }
+  1.789% { opacity: 0; stroke-dashoffset: 82.272; }
+  1.968% { opacity: 1; }
+  3.399% { stroke-dashoffset: 0; }
+  3.936% { stroke: #FFB020; }
+  5.367% { stroke: #39424F; }
+  84.615% { opacity: 1; }
+  86.404% { opacity: 0.35; }
+  94.991% { opacity: 0.35; }
+  97.496% { opacity: 0; }
   100% { opacity: 0; stroke-dashoffset: 0; stroke: #39424F; }
 }
-#va-r-e-A2 { animation-name: va-r-e-A2; stroke-dasharray: 83.573 83.573; opacity: 1; stroke-dashoffset: 0; stroke: #39424F; }
+#va-r-e-A2 { animation-name: va-r-e-A2; stroke-dasharray: 80.377 80.377; opacity: 1; stroke-dashoffset: 0; stroke: #39424F; }
 @keyframes va-r-e-A2 {
-  0% { opacity: 0; stroke-dashoffset: 83.573; stroke: #FFB020; }
-  19.672% { opacity: 0; stroke-dashoffset: 83.573; }
-  19.906% { opacity: 1; }
-  21.78% { stroke-dashoffset: 0; }
-  22.482% { stroke: #FFB020; }
-  24.356% { stroke: #39424F; }
-  93.443% { opacity: 1; }
-  96.721% { opacity: 0; }
+  0% { opacity: 0; stroke-dashoffset: 80.377; stroke: #FFB020; }
+  12.343% { opacity: 0; stroke-dashoffset: 80.377; }
+  12.522% { opacity: 1; }
+  13.953% { stroke-dashoffset: 0; }
+  14.49% { stroke: #FFB020; }
+  15.921% { stroke: #39424F; }
+  94.991% { opacity: 1; }
+  97.496% { opacity: 0; }
   100% { opacity: 0; stroke-dashoffset: 0; stroke: #39424F; }
 }
-#va-r-e-B2 { animation-name: va-r-e-B2; stroke-dasharray: 77.39 77.39; opacity: 0.35; stroke-dashoffset: 0; stroke: #39424F; }
+#va-r-e-B2 { animation-name: va-r-e-B2; stroke-dasharray: 74.648 74.648; opacity: 0.35; stroke-dashoffset: 0; stroke: #39424F; }
 @keyframes va-r-e-B2 {
-  0% { opacity: 0; stroke-dashoffset: 77.39; stroke: #FFB020; }
-  39.11% { opacity: 0; stroke-dashoffset: 77.39; }
-  39.344% { opacity: 1; }
-  41.218% { stroke-dashoffset: 0; }
-  41.92% { stroke: #FFB020; }
-  43.794% { stroke: #39424F; }
-  79.859% { opacity: 1; }
-  82.201% { opacity: 0.35; }
-  93.443% { opacity: 0.35; }
-  96.721% { opacity: 0; }
+  0% { opacity: 0; stroke-dashoffset: 74.648; stroke: #FFB020; }
+  24.508% { opacity: 0; stroke-dashoffset: 74.648; }
+  24.687% { opacity: 1; }
+  26.118% { stroke-dashoffset: 0; }
+  26.655% { stroke: #FFB020; }
+  28.086% { stroke: #39424F; }
+  84.615% { opacity: 1; }
+  86.404% { opacity: 0.35; }
+  94.991% { opacity: 0.35; }
+  97.496% { opacity: 0; }
   100% { opacity: 0; stroke-dashoffset: 0; stroke: #39424F; }
 }
-#va-r-e-B { animation-name: va-r-e-B; stroke-dasharray: 77.39 77.39; opacity: 0.35; stroke-dashoffset: 0; stroke: #39424F; }
+#va-r-e-B { animation-name: va-r-e-B; stroke-dasharray: 70.076 70.076; opacity: 0.35; stroke-dashoffset: 0; stroke: #39424F; }
 @keyframes va-r-e-B {
-  0% { opacity: 0; stroke-dashoffset: 77.39; stroke: #FFB020; }
-  52.693% { opacity: 0; stroke-dashoffset: 77.39; }
-  52.927% { opacity: 1; }
-  54.801% { stroke-dashoffset: 0; }
-  55.504% { stroke: #FFB020; }
-  57.377% { stroke: #39424F; }
-  79.859% { opacity: 1; }
-  82.201% { opacity: 0.35; }
-  93.443% { opacity: 0.35; }
-  96.721% { opacity: 0; }
+  0% { opacity: 0; stroke-dashoffset: 70.076; stroke: #FFB020; }
+  33.274% { opacity: 0; stroke-dashoffset: 70.076; }
+  33.453% { opacity: 1; }
+  34.884% { stroke-dashoffset: 0; }
+  35.42% { stroke: #FFB020; }
+  36.852% { stroke: #39424F; }
+  84.615% { opacity: 1; }
+  86.404% { opacity: 0.35; }
+  94.991% { opacity: 0.35; }
+  97.496% { opacity: 0; }
   100% { opacity: 0; stroke-dashoffset: 0; stroke: #39424F; }
 }
-#va-r-e-E { animation-name: va-r-e-E; stroke-dasharray: 66 66; opacity: 1; stroke-dashoffset: 0; stroke: #39424F; }
+#va-r-e-E { animation-name: va-r-e-E; stroke-dasharray: 68.989 68.989; opacity: 1; stroke-dashoffset: 0; stroke: #39424F; }
 @keyframes va-r-e-E {
+  0% { opacity: 0; stroke-dashoffset: 68.989; stroke: #FFB020; }
+  43.649% { opacity: 0; stroke-dashoffset: 68.989; }
+  43.828% { opacity: 1; }
+  45.259% { stroke-dashoffset: 0; }
+  45.796% { stroke: #FFB020; }
+  47.227% { stroke: #39424F; }
+  94.991% { opacity: 1; }
+  97.496% { opacity: 0; }
+  100% { opacity: 0; stroke-dashoffset: 0; stroke: #39424F; }
+}
+#va-r-e-E2 { animation-name: va-r-e-E2; stroke-dasharray: 76.262 76.262; opacity: 0.35; stroke-dashoffset: 0; stroke: #39424F; }
+@keyframes va-r-e-E2 {
+  0% { opacity: 0; stroke-dashoffset: 76.262; stroke: #FFB020; }
+  52.415% { opacity: 0; stroke-dashoffset: 76.262; }
+  52.594% { opacity: 1; }
+  54.025% { stroke-dashoffset: 0; }
+  54.562% { stroke: #FFB020; }
+  55.993% { stroke: #39424F; }
+  84.615% { opacity: 1; }
+  86.404% { opacity: 0.35; }
+  94.991% { opacity: 0.35; }
+  97.496% { opacity: 0; }
+  100% { opacity: 0; stroke-dashoffset: 0; stroke: #39424F; }
+}
+#va-r-e-F { animation-name: va-r-e-F; stroke-dasharray: 66 66; opacity: 1; stroke-dashoffset: 0; stroke: #39424F; }
+@keyframes va-r-e-F {
   0% { opacity: 0; stroke-dashoffset: 66; stroke: #FFB020; }
-  68.384% { opacity: 0; stroke-dashoffset: 66; }
-  68.618% { opacity: 1; }
-  70.492% { stroke-dashoffset: 0; }
-  71.194% { stroke: #FFB020; }
-  73.068% { stroke: #39424F; }
-  93.443% { opacity: 1; }
-  96.721% { opacity: 0; }
+  62.791% { opacity: 0; stroke-dashoffset: 66; }
+  62.97% { opacity: 1; }
+  64.401% { stroke-dashoffset: 0; }
+  64.937% { stroke: #FFB020; }
+  66.369% { stroke: #39424F; }
+  94.991% { opacity: 1; }
+  97.496% { opacity: 0; }
+  100% { opacity: 0; stroke-dashoffset: 0; stroke: #39424F; }
+}
+#va-r-e-F2 { animation-name: va-r-e-F2; stroke-dasharray: 86.949 86.949; opacity: 0.35; stroke-dashoffset: 0; stroke: #39424F; }
+@keyframes va-r-e-F2 {
+  0% { opacity: 0; stroke-dashoffset: 86.949; stroke: #FFB020; }
+  69.767% { opacity: 0; stroke-dashoffset: 86.949; }
+  69.946% { opacity: 1; }
+  71.377% { stroke-dashoffset: 0; }
+  71.914% { stroke: #FFB020; }
+  73.345% { stroke: #39424F; }
+  84.615% { opacity: 1; }
+  86.404% { opacity: 0.35; }
+  94.991% { opacity: 0.35; }
+  97.496% { opacity: 0; }
+  100% { opacity: 0; stroke-dashoffset: 0; stroke: #39424F; }
+}
+#va-r-e-G { animation-name: va-r-e-G; stroke-dasharray: 66 66; opacity: 1; stroke-dashoffset: 0; stroke: #39424F; }
+@keyframes va-r-e-G {
+  0% { opacity: 0; stroke-dashoffset: 66; stroke: #FFB020; }
+  78.354% { opacity: 0; stroke-dashoffset: 66; }
+  78.533% { opacity: 1; }
+  79.964% { stroke-dashoffset: 0; }
+  80.501% { stroke: #FFB020; }
+  81.932% { stroke: #39424F; }
+  94.991% { opacity: 1; }
+  97.496% { opacity: 0; }
+  100% { opacity: 0; stroke-dashoffset: 0; stroke: #39424F; }
+}
+#va-r-e-G2 { animation-name: va-r-e-G2; stroke-dasharray: 86.949 86.949; opacity: 0.35; stroke-dashoffset: 0; stroke: #39424F; }
+@keyframes va-r-e-G2 {
+  0% { opacity: 0; stroke-dashoffset: 86.949; stroke: #FFB020; }
+  81.216% { opacity: 0; stroke-dashoffset: 86.949; }
+  81.395% { opacity: 1; }
+  82.826% { stroke-dashoffset: 0; }
+  83.363% { stroke: #FFB020; }
+  84.615% { opacity: 1; }
+  84.794% { stroke: #39424F; }
+  86.404% { opacity: 0.35; }
+  94.991% { opacity: 0.35; }
+  97.496% { opacity: 0; }
   100% { opacity: 0; stroke-dashoffset: 0; stroke: #39424F; }
 }
 #va-r-roll-A-0 { animation-name: va-r-roll-A-0; opacity: 0; }
 @keyframes va-r-roll-A-0 {
   0% { opacity: 0; }
-  6.089% { opacity: 0; }
-  6.932% { opacity: 1; }
-  19.204% { opacity: 1; }
-  20.609% { opacity: 0; }
+  4.651% { opacity: 0; }
+  5.295% { opacity: 1; }
+  11.986% { opacity: 1; }
+  13.059% { opacity: 0; }
   100% { opacity: 0; }
 }
 #va-r-roll-A-1 { animation-name: va-r-roll-A-1; opacity: 0; }
 @keyframes va-r-roll-A-1 {
   0% { opacity: 0; }
-  9.836% { opacity: 0; }
-  10.679% { opacity: 1; }
-  19.204% { opacity: 1; }
-  20.609% { opacity: 0; }
+  6.44% { opacity: 0; }
+  7.084% { opacity: 1; }
+  11.986% { opacity: 1; }
+  13.059% { opacity: 0; }
   100% { opacity: 0; }
 }
 #va-r-roll-A-2 { animation-name: va-r-roll-A-2; opacity: 0; }
 @keyframes va-r-roll-A-2 {
   0% { opacity: 0; }
-  13.583% { opacity: 0; }
-  14.426% { opacity: 1; }
-  19.204% { opacity: 1; }
-  20.609% { opacity: 0; }
+  8.229% { opacity: 0; }
+  8.873% { opacity: 1; }
+  11.986% { opacity: 1; }
+  13.059% { opacity: 0; }
   100% { opacity: 0; }
 }
 #va-r-roll-A2-0 { animation-name: va-r-roll-A2-0; opacity: 0; }
 @keyframes va-r-roll-A2-0 {
   0% { opacity: 0; }
-  23.419% { opacity: 0; }
-  24.262% { opacity: 1; }
-  36.534% { opacity: 1; }
-  37.939% { opacity: 0; }
+  15.206% { opacity: 0; }
+  15.85% { opacity: 1; }
+  22.54% { opacity: 1; }
+  23.614% { opacity: 0; }
   100% { opacity: 0; }
 }
 #va-r-roll-A2-1 { animation-name: va-r-roll-A2-1; opacity: 0; }
 @keyframes va-r-roll-A2-1 {
   0% { opacity: 0; }
-  27.166% { opacity: 0; }
-  28.009% { opacity: 1; }
-  36.534% { opacity: 1; }
-  37.939% { opacity: 0; }
+  16.995% { opacity: 0; }
+  17.639% { opacity: 1; }
+  22.54% { opacity: 1; }
+  23.614% { opacity: 0; }
   100% { opacity: 0; }
 }
 #va-r-roll-A2-2 { animation-name: va-r-roll-A2-2; opacity: 0; }
 @keyframes va-r-roll-A2-2 {
   0% { opacity: 0; }
-  30.913% { opacity: 0; }
-  31.756% { opacity: 1; }
-  36.534% { opacity: 1; }
-  37.939% { opacity: 0; }
+  18.784% { opacity: 0; }
+  19.428% { opacity: 1; }
+  22.54% { opacity: 1; }
+  23.614% { opacity: 0; }
   100% { opacity: 0; }
 }
 #va-r-roll-B2-0 { animation-name: va-r-roll-B2-0; opacity: 0; }
 @keyframes va-r-roll-B2-0 {
   0% { opacity: 0; }
-  42.857% { opacity: 0; }
-  43.7% { opacity: 1; }
-  52.225% { opacity: 1; }
-  53.63% { opacity: 0; }
+  27.37% { opacity: 0; }
+  28.014% { opacity: 1; }
+  32.916% { opacity: 1; }
+  33.989% { opacity: 0; }
   100% { opacity: 0; }
 }
 #va-r-roll-B2-1 { animation-name: va-r-roll-B2-1; opacity: 0; }
 @keyframes va-r-roll-B2-1 {
   0% { opacity: 0; }
-  46.604% { opacity: 0; }
-  47.447% { opacity: 1; }
-  52.225% { opacity: 1; }
-  53.63% { opacity: 0; }
+  29.159% { opacity: 0; }
+  29.803% { opacity: 1; }
+  32.916% { opacity: 1; }
+  33.989% { opacity: 0; }
   100% { opacity: 0; }
 }
 #va-r-roll-B-0 { animation-name: va-r-roll-B-0; opacity: 0; }
 @keyframes va-r-roll-B-0 {
   0% { opacity: 0; }
-  56.44% { opacity: 0; }
-  57.283% { opacity: 1; }
-  65.808% { opacity: 1; }
-  67.213% { opacity: 0; }
+  36.136% { opacity: 0; }
+  36.78% { opacity: 1; }
+  41.682% { opacity: 1; }
+  42.755% { opacity: 0; }
   100% { opacity: 0; }
 }
 #va-r-roll-B-1 { animation-name: va-r-roll-B-1; opacity: 0; }
 @keyframes va-r-roll-B-1 {
   0% { opacity: 0; }
-  60.187% { opacity: 0; }
-  61.03% { opacity: 1; }
-  65.808% { opacity: 1; }
-  67.213% { opacity: 0; }
+  37.925% { opacity: 0; }
+  38.569% { opacity: 1; }
+  41.682% { opacity: 1; }
+  42.755% { opacity: 0; }
   100% { opacity: 0; }
 }
-#va-r-roll-E-0 { animation-name: va-r-roll-E-0; opacity: 1; }
+#va-r-roll-E-0 { animation-name: va-r-roll-E-0; opacity: 0; }
 @keyframes va-r-roll-E-0 {
   0% { opacity: 0; }
-  72.131% { opacity: 0; }
-  73.302% { opacity: 1; }
-  93.443% { opacity: 1; }
-  96.721% { opacity: 0; }
+  46.512% { opacity: 0; }
+  47.156% { opacity: 1; }
+  52.057% { opacity: 1; }
+  53.131% { opacity: 0; }
   100% { opacity: 0; }
 }
-#va-r-roll-E-1 { animation-name: va-r-roll-E-1; opacity: 1; }
+#va-r-roll-E-1 { animation-name: va-r-roll-E-1; opacity: 0; }
 @keyframes va-r-roll-E-1 {
   0% { opacity: 0; }
-  75.878% { opacity: 0; }
-  77.049% { opacity: 1; }
-  93.443% { opacity: 1; }
-  96.721% { opacity: 0; }
+  48.301% { opacity: 0; }
+  48.945% { opacity: 1; }
+  52.057% { opacity: 1; }
+  53.131% { opacity: 0; }
   100% { opacity: 0; }
 }
-#va-r-up-A { animation-name: va-r-up-A; stroke-dasharray: 16 112.377; opacity: 0; stroke-dashoffset: 16; }
+#va-r-roll-E2-0 { animation-name: va-r-roll-E2-0; opacity: 0; }
+@keyframes va-r-roll-E2-0 {
+  0% { opacity: 0; }
+  55.277% { opacity: 0; }
+  55.921% { opacity: 1; }
+  60.823% { opacity: 1; }
+  61.896% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#va-r-roll-E2-1 { animation-name: va-r-roll-E2-1; opacity: 0; }
+@keyframes va-r-roll-E2-1 {
+  0% { opacity: 0; }
+  57.066% { opacity: 0; }
+  57.71% { opacity: 1; }
+  60.823% { opacity: 1; }
+  61.896% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#va-r-roll-F-0 { animation-name: va-r-roll-F-0; opacity: 0; }
+@keyframes va-r-roll-F-0 {
+  0% { opacity: 0; }
+  65.653% { opacity: 0; }
+  66.297% { opacity: 1; }
+  69.41% { opacity: 1; }
+  70.483% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#va-r-roll-F2-0 { animation-name: va-r-roll-F2-0; opacity: 0; }
+@keyframes va-r-roll-F2-0 {
+  0% { opacity: 0; }
+  72.63% { opacity: 0; }
+  73.274% { opacity: 1; }
+  76.386% { opacity: 1; }
+  77.46% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#va-r-up-A { animation-name: va-r-up-A; stroke-dasharray: 16 114.272; opacity: 0; stroke-dashoffset: 16; }
 @keyframes va-r-up-A {
-  0% { opacity: 0; stroke-dashoffset: -64.377; }
-  16.862% { opacity: 0; stroke-dashoffset: -64.377; }
-  17.002% { opacity: 1; }
-  19.204% { opacity: 1; stroke-dashoffset: 16; }
-  19.485% { opacity: 0; }
+  0% { opacity: 0; stroke-dashoffset: -66.272; }
+  10.197% { opacity: 0; stroke-dashoffset: -66.272; }
+  10.304% { opacity: 1; }
+  11.986% { opacity: 1; stroke-dashoffset: 16; }
+  12.2% { opacity: 0; }
   100% { opacity: 0; stroke-dashoffset: 16; }
 }
-#va-r-up-A2 { animation-name: va-r-up-A2; stroke-dasharray: 16 115.573; opacity: 0; stroke-dashoffset: 16; }
+#va-r-up-A2 { animation-name: va-r-up-A2; stroke-dasharray: 16 112.377; opacity: 0; stroke-dashoffset: 16; }
 @keyframes va-r-up-A2 {
-  0% { opacity: 0; stroke-dashoffset: -67.573; }
-  34.192% { opacity: 0; stroke-dashoffset: -67.573; }
-  34.333% { opacity: 1; }
-  36.534% { opacity: 1; stroke-dashoffset: 16; }
-  36.815% { opacity: 0; }
+  0% { opacity: 0; stroke-dashoffset: -64.377; }
+  20.751% { opacity: 0; stroke-dashoffset: -64.377; }
+  20.859% { opacity: 1; }
+  22.54% { opacity: 1; stroke-dashoffset: 16; }
+  22.755% { opacity: 0; }
   100% { opacity: 0; stroke-dashoffset: 16; }
 }
-#va-r-sel-A { animation-name: va-r-sel-A; stroke-dasharray: 16 112.377; opacity: 0; stroke-dashoffset: -64.377; }
+#va-r-sel-A { animation-name: va-r-sel-A; stroke-dasharray: 16 114.272; opacity: 0; stroke-dashoffset: -66.272; }
 @keyframes va-r-sel-A {
   0% { opacity: 0; stroke-dashoffset: 16; }
-  37.705% { opacity: 0; stroke-dashoffset: 16; }
-  37.845% { opacity: 1; }
-  38.876% { opacity: 1; stroke-dashoffset: -64.377; }
-  39.157% { opacity: 0; }
-  100% { opacity: 0; stroke-dashoffset: -64.377; }
+  23.435% { opacity: 0; stroke-dashoffset: 16; }
+  23.542% { opacity: 1; }
+  24.329% { opacity: 1; stroke-dashoffset: -66.272; }
+  24.544% { opacity: 0; }
+  100% { opacity: 0; stroke-dashoffset: -66.272; }
 }
-#va-r-up-B2 { animation-name: va-r-up-B2; stroke-dasharray: 16 203.767; opacity: 0; stroke-dashoffset: 16; }
+#va-r-up-B2 { animation-name: va-r-up-B2; stroke-dasharray: 16 202.92; opacity: 0; stroke-dashoffset: 16; }
 @keyframes va-r-up-B2 {
-  0% { opacity: 0; stroke-dashoffset: -155.767; }
-  49.883% { opacity: 0; stroke-dashoffset: -155.767; }
-  50.023% { opacity: 1; }
-  52.225% { opacity: 1; stroke-dashoffset: 16; }
-  52.506% { opacity: 0; }
+  0% { opacity: 0; stroke-dashoffset: -154.92; }
+  31.127% { opacity: 0; stroke-dashoffset: -154.92; }
+  31.234% { opacity: 1; }
+  32.916% { opacity: 1; stroke-dashoffset: 16; }
+  33.131% { opacity: 0; }
   100% { opacity: 0; stroke-dashoffset: 16; }
 }
-#va-r-up-B { animation-name: va-r-up-B; stroke-dasharray: 16 203.767; opacity: 0; stroke-dashoffset: 16; }
+#va-r-up-B { animation-name: va-r-up-B; stroke-dasharray: 16 198.348; opacity: 0; stroke-dashoffset: 16; }
 @keyframes va-r-up-B {
-  0% { opacity: 0; stroke-dashoffset: -155.767; }
-  63.466% { opacity: 0; stroke-dashoffset: -155.767; }
-  63.607% { opacity: 1; }
-  65.808% { opacity: 1; stroke-dashoffset: 16; }
-  66.089% { opacity: 0; }
+  0% { opacity: 0; stroke-dashoffset: -150.348; }
+  39.893% { opacity: 0; stroke-dashoffset: -150.348; }
+  40% { opacity: 1; }
+  41.682% { opacity: 1; stroke-dashoffset: 16; }
+  41.896% { opacity: 0; }
   100% { opacity: 0; stroke-dashoffset: 16; }
 }
-#va-r-sel-A2 { animation-name: va-r-sel-A2; stroke-dasharray: 16 115.573; opacity: 0; stroke-dashoffset: -67.573; }
+#va-r-sel-A2 { animation-name: va-r-sel-A2; stroke-dasharray: 16 112.377; opacity: 0; stroke-dashoffset: -64.377; }
 @keyframes va-r-sel-A2 {
   0% { opacity: 0; stroke-dashoffset: 16; }
-  66.979% { opacity: 0; stroke-dashoffset: 16; }
-  67.119% { opacity: 1; }
-  68.15% { opacity: 1; stroke-dashoffset: -67.573; }
-  68.431% { opacity: 0; }
-  100% { opacity: 0; stroke-dashoffset: -67.573; }
+  42.576% { opacity: 0; stroke-dashoffset: 16; }
+  42.683% { opacity: 1; }
+  43.47% { opacity: 1; stroke-dashoffset: -64.377; }
+  43.685% { opacity: 0; }
+  100% { opacity: 0; stroke-dashoffset: -64.377; }
+}
+#va-r-up-E { animation-name: va-r-up-E; stroke-dasharray: 16 195.366; opacity: 0; stroke-dashoffset: 16; }
+@keyframes va-r-up-E {
+  0% { opacity: 0; stroke-dashoffset: -147.366; }
+  50.268% { opacity: 0; stroke-dashoffset: -147.366; }
+  50.376% { opacity: 1; }
+  52.057% { opacity: 1; stroke-dashoffset: 16; }
+  52.272% { opacity: 0; }
+  100% { opacity: 0; stroke-dashoffset: 16; }
+}
+#va-r-up-E2 { animation-name: va-r-up-E2; stroke-dasharray: 16 202.639; opacity: 0; stroke-dashoffset: 16; }
+@keyframes va-r-up-E2 {
+  0% { opacity: 0; stroke-dashoffset: -154.639; }
+  59.034% { opacity: 0; stroke-dashoffset: -154.639; }
+  59.141% { opacity: 1; }
+  60.823% { opacity: 1; stroke-dashoffset: 16; }
+  61.038% { opacity: 0; }
+  100% { opacity: 0; stroke-dashoffset: 16; }
+}
+#va-r-sel-E { animation-name: va-r-sel-E; stroke-dasharray: 16 195.366; opacity: 0; stroke-dashoffset: -147.366; }
+@keyframes va-r-sel-E {
+  0% { opacity: 0; stroke-dashoffset: 16; }
+  61.638% { opacity: 0; stroke-dashoffset: 16; }
+  61.745% { opacity: 1; }
+  62.612% { opacity: 1; stroke-dashoffset: -147.366; }
+  62.826% { opacity: 0; }
+  100% { opacity: 0; stroke-dashoffset: -147.366; }
+}
+#va-r-up-F { animation-name: va-r-up-F; stroke-dasharray: 16 275.366; opacity: 0; stroke-dashoffset: 16; }
+@keyframes va-r-up-F {
+  0% { opacity: 0; stroke-dashoffset: -227.366; }
+  67.621% { opacity: 0; stroke-dashoffset: -227.366; }
+  67.728% { opacity: 1; }
+  69.41% { opacity: 1; stroke-dashoffset: 16; }
+  69.624% { opacity: 0; }
+  100% { opacity: 0; stroke-dashoffset: 16; }
+}
+#va-r-up-F2 { animation-name: va-r-up-F2; stroke-dasharray: 16 296.315; opacity: 0; stroke-dashoffset: 16; }
+@keyframes va-r-up-F2 {
+  0% { opacity: 0; stroke-dashoffset: -248.315; }
+  74.597% { opacity: 0; stroke-dashoffset: -248.315; }
+  74.705% { opacity: 1; }
+  76.386% { opacity: 1; stroke-dashoffset: 16; }
+  76.601% { opacity: 0; }
+  100% { opacity: 0; stroke-dashoffset: 16; }
+}
+#va-r-sel-F { animation-name: va-r-sel-F; stroke-dasharray: 16 275.366; opacity: 0; stroke-dashoffset: -227.366; }
+@keyframes va-r-sel-F {
+  0% { opacity: 0; stroke-dashoffset: 16; }
+  76.724% { opacity: 0; stroke-dashoffset: 16; }
+  76.831% { opacity: 1; }
+  78.175% { opacity: 1; stroke-dashoffset: -227.366; }
+  78.39% { opacity: 0; }
+  100% { opacity: 0; stroke-dashoffset: -227.366; }
 }
 #va-r-A { animation-name: va-r-A; opacity: 0.35; }
 @keyframes va-r-A {
   0% { opacity: 0; }
-  3.747% { opacity: 0; }
-  4.59% { opacity: 1; }
-  79.859% { opacity: 1; }
-  82.201% { opacity: 0.35; }
-  93.443% { opacity: 0.35; }
-  96.721% { opacity: 0; }
+  2.862% { opacity: 0; }
+  3.506% { opacity: 1; }
+  84.615% { opacity: 1; }
+  86.404% { opacity: 0.35; }
+  94.991% { opacity: 0.35; }
+  97.496% { opacity: 0; }
   100% { opacity: 0; }
 }
-#va-r-A-v { animation-name: va-r-A-v; transform-box: view-box; transform-origin: 110px 65px; opacity: 1; transform: scale(1); }
+#va-r-A-v { animation-name: va-r-A-v; transform-box: view-box; transform-origin: 110px 62px; opacity: 1; transform: scale(1); }
 @keyframes va-r-A-v {
   0% { opacity: 0; transform: scale(0.6); }
-  5.152% { opacity: 0; transform: scale(0.6); }
-  5.714% { transform: scale(1.15); }
-  5.995% { opacity: 1; }
-  6.37% { transform: scale(1); }
+  3.936% { opacity: 0; transform: scale(0.6); }
+  4.365% { transform: scale(1.15); }
+  4.58% { opacity: 1; }
+  4.866% { transform: scale(1); }
   100% { opacity: 1; transform: scale(1); }
 }
 #va-r-A2 { animation-name: va-r-A2; opacity: 1; }
 @keyframes va-r-A2 {
   0% { opacity: 0; }
-  21.077% { opacity: 0; }
-  21.92% { opacity: 1; }
-  93.443% { opacity: 1; }
-  96.721% { opacity: 0; }
+  13.417% { opacity: 0; }
+  14.061% { opacity: 1; }
+  94.991% { opacity: 1; }
+  97.496% { opacity: 0; }
   100% { opacity: 0; }
 }
-#va-r-A2-v { animation-name: va-r-A2-v; transform-box: view-box; transform-origin: 110px 150px; opacity: 1; transform: scale(1); }
+#va-r-A2-v { animation-name: va-r-A2-v; transform-box: view-box; transform-origin: 110px 145px; opacity: 1; transform: scale(1); }
 @keyframes va-r-A2-v {
   0% { opacity: 0; transform: scale(0.6); }
-  22.482% { opacity: 0; transform: scale(0.6); }
-  23.044% { transform: scale(1.15); }
-  23.326% { opacity: 1; }
-  23.7% { transform: scale(1); }
+  14.49% { opacity: 0; transform: scale(0.6); }
+  14.919% { transform: scale(1.15); }
+  15.134% { opacity: 1; }
+  15.42% { transform: scale(1); }
   100% { opacity: 1; transform: scale(1); }
 }
 #va-r-B2 { animation-name: va-r-B2; opacity: 0.35; }
 @keyframes va-r-B2 {
   0% { opacity: 0; }
-  40.515% { opacity: 0; }
-  41.358% { opacity: 1; }
-  79.859% { opacity: 1; }
-  82.201% { opacity: 0.35; }
-  93.443% { opacity: 0.35; }
-  96.721% { opacity: 0; }
+  25.581% { opacity: 0; }
+  26.225% { opacity: 1; }
+  84.615% { opacity: 1; }
+  86.404% { opacity: 0.35; }
+  94.991% { opacity: 0.35; }
+  97.496% { opacity: 0; }
   100% { opacity: 0; }
 }
-#va-r-B2-v { animation-name: va-r-B2-v; transform-box: view-box; transform-origin: 190px 30px; opacity: 1; transform: scale(1); }
+#va-r-B2-v { animation-name: va-r-B2-v; transform-box: view-box; transform-origin: 190px 32px; opacity: 1; transform: scale(1); }
 @keyframes va-r-B2-v {
   0% { opacity: 0; transform: scale(0.6); }
-  41.92% { opacity: 0; transform: scale(0.6); }
-  42.482% { transform: scale(1.15); }
-  42.763% { opacity: 1; }
-  43.138% { transform: scale(1); }
+  26.655% { opacity: 0; transform: scale(0.6); }
+  27.084% { transform: scale(1.15); }
+  27.299% { opacity: 1; }
+  27.585% { transform: scale(1); }
   100% { opacity: 1; transform: scale(1); }
 }
 #va-r-B { animation-name: va-r-B; opacity: 0.35; }
 @keyframes va-r-B {
   0% { opacity: 0; }
-  54.098% { opacity: 0; }
-  54.941% { opacity: 1; }
-  79.859% { opacity: 1; }
-  82.201% { opacity: 0.35; }
-  93.443% { opacity: 0.35; }
-  96.721% { opacity: 0; }
+  34.347% { opacity: 0; }
+  34.991% { opacity: 1; }
+  84.615% { opacity: 1; }
+  86.404% { opacity: 0.35; }
+  94.991% { opacity: 0.35; }
+  97.496% { opacity: 0; }
   100% { opacity: 0; }
 }
-#va-r-B-v { animation-name: va-r-B-v; transform-box: view-box; transform-origin: 190px 100px; opacity: 1; transform: scale(1); }
+#va-r-B-v { animation-name: va-r-B-v; transform-box: view-box; transform-origin: 190px 82px; opacity: 1; transform: scale(1); }
 @keyframes va-r-B-v {
   0% { opacity: 0; transform: scale(0.6); }
-  55.504% { opacity: 0; transform: scale(0.6); }
-  56.066% { transform: scale(1.15); }
-  56.347% { opacity: 1; }
-  56.721% { transform: scale(1); }
+  35.42% { opacity: 0; transform: scale(0.6); }
+  35.85% { transform: scale(1.15); }
+  36.064% { opacity: 1; }
+  36.351% { transform: scale(1); }
   100% { opacity: 1; transform: scale(1); }
 }
 #va-r-E { animation-name: va-r-E; opacity: 1; }
 @keyframes va-r-E {
   0% { opacity: 0; }
-  69.789% { opacity: 0; }
-  70.632% { opacity: 1; }
-  93.443% { opacity: 1; }
-  96.721% { opacity: 0; }
+  44.723% { opacity: 0; }
+  45.367% { opacity: 1; }
+  94.991% { opacity: 1; }
+  97.496% { opacity: 0; }
   100% { opacity: 0; }
 }
-#va-r-E-v { animation-name: va-r-E-v; transform-box: view-box; transform-origin: 190px 150px; opacity: 1; transform: scale(1); }
+#va-r-E-v { animation-name: va-r-E-v; transform-box: view-box; transform-origin: 190px 128px; opacity: 1; transform: scale(1); }
 @keyframes va-r-E-v {
   0% { opacity: 0; transform: scale(0.6); }
-  71.194% { opacity: 0; transform: scale(0.6); }
-  71.756% { transform: scale(1.15); }
-  72.037% { opacity: 1; }
-  72.412% { transform: scale(1); }
+  45.796% { opacity: 0; transform: scale(0.6); }
+  46.225% { transform: scale(1.15); }
+  46.44% { opacity: 1; }
+  46.726% { transform: scale(1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+#va-r-E2 { animation-name: va-r-E2; opacity: 0.35; }
+@keyframes va-r-E2 {
+  0% { opacity: 0; }
+  53.488% { opacity: 0; }
+  54.132% { opacity: 1; }
+  84.615% { opacity: 1; }
+  86.404% { opacity: 0.35; }
+  94.991% { opacity: 0.35; }
+  97.496% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#va-r-E2-v { animation-name: va-r-E2-v; transform-box: view-box; transform-origin: 190px 178px; opacity: 1; transform: scale(1); }
+@keyframes va-r-E2-v {
+  0% { opacity: 0; transform: scale(0.6); }
+  54.562% { opacity: 0; transform: scale(0.6); }
+  54.991% { transform: scale(1.15); }
+  55.206% { opacity: 1; }
+  55.492% { transform: scale(1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+#va-r-F { animation-name: va-r-F; opacity: 1; }
+@keyframes va-r-F {
+  0% { opacity: 0; }
+  63.864% { opacity: 0; }
+  64.508% { opacity: 1; }
+  94.991% { opacity: 1; }
+  97.496% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#va-r-F-v { animation-name: va-r-F-v; transform-box: view-box; transform-origin: 270px 128px; opacity: 1; transform: scale(1); }
+@keyframes va-r-F-v {
+  0% { opacity: 0; transform: scale(0.6); }
+  64.937% { opacity: 0; transform: scale(0.6); }
+  65.367% { transform: scale(1.15); }
+  65.581% { opacity: 1; }
+  65.868% { transform: scale(1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+#va-r-F2 { animation-name: va-r-F2; opacity: 0.35; }
+@keyframes va-r-F2 {
+  0% { opacity: 0; }
+  70.841% { opacity: 0; }
+  71.485% { opacity: 1; }
+  84.615% { opacity: 1; }
+  86.404% { opacity: 0.35; }
+  94.991% { opacity: 0.35; }
+  97.496% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#va-r-F2-v { animation-name: va-r-F2-v; transform-box: view-box; transform-origin: 270px 178px; opacity: 1; transform: scale(1); }
+@keyframes va-r-F2-v {
+  0% { opacity: 0; transform: scale(0.6); }
+  71.914% { opacity: 0; transform: scale(0.6); }
+  72.343% { transform: scale(1.15); }
+  72.558% { opacity: 1; }
+  72.844% { transform: scale(1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+#va-r-G { animation-name: va-r-G; opacity: 1; }
+@keyframes va-r-G {
+  0% { opacity: 0; }
+  79.428% { opacity: 0; }
+  80.072% { opacity: 1; }
+  94.991% { opacity: 1; }
+  97.496% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#va-r-G-v { animation-name: va-r-G-v; transform-box: view-box; transform-origin: 350px 128px; opacity: 1; transform: scale(1); }
+@keyframes va-r-G-v {
+  0% { opacity: 0; transform: scale(0.6); }
+  80.501% { opacity: 0; transform: scale(0.6); }
+  80.93% { transform: scale(1.15); }
+  81.145% { opacity: 1; }
+  81.431% { transform: scale(1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+#va-r-G2 { animation-name: va-r-G2; opacity: 0.35; }
+@keyframes va-r-G2 {
+  0% { opacity: 0; }
+  82.29% { opacity: 0; }
+  82.934% { opacity: 1; }
+  84.615% { opacity: 1; }
+  86.404% { opacity: 0.35; }
+  94.991% { opacity: 0.35; }
+  97.496% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#va-r-G2-v { animation-name: va-r-G2-v; transform-box: view-box; transform-origin: 350px 178px; opacity: 1; transform: scale(1); }
+@keyframes va-r-G2-v {
+  0% { opacity: 0; transform: scale(0.6); }
+  83.363% { opacity: 0; transform: scale(0.6); }
+  83.792% { transform: scale(1.15); }
+  84.007% { opacity: 1; }
+  84.293% { transform: scale(1); }
   100% { opacity: 1; transform: scale(1); }
 }
 #va-r-val-A { animation-name: va-r-val-A; opacity: 0.35; }
 @keyframes va-r-val-A {
   0% { opacity: 0; }
-  19.204% { opacity: 0; }
-  20.047% { opacity: 1; }
-  79.859% { opacity: 1; }
-  82.201% { opacity: 0.35; }
-  93.443% { opacity: 0.35; }
-  96.721% { opacity: 0; }
+  11.986% { opacity: 0; }
+  12.63% { opacity: 1; }
+  84.615% { opacity: 1; }
+  86.404% { opacity: 0.35; }
+  94.991% { opacity: 0.35; }
+  97.496% { opacity: 0; }
   100% { opacity: 0; }
 }
 #va-r-val-A2 { animation-name: va-r-val-A2; opacity: 1; }
 @keyframes va-r-val-A2 {
   0% { opacity: 0; }
-  36.534% { opacity: 0; }
-  37.377% { opacity: 1; }
-  93.443% { opacity: 1; }
-  96.721% { opacity: 0; }
+  22.54% { opacity: 0; }
+  23.184% { opacity: 1; }
+  94.991% { opacity: 1; }
+  97.496% { opacity: 0; }
   100% { opacity: 0; }
 }
 #va-r-val-B2 { animation-name: va-r-val-B2; opacity: 0.35; }
 @keyframes va-r-val-B2 {
   0% { opacity: 0; }
-  52.225% { opacity: 0; }
-  53.068% { opacity: 1; }
-  79.859% { opacity: 1; }
-  82.201% { opacity: 0.35; }
-  93.443% { opacity: 0.35; }
-  96.721% { opacity: 0; }
+  32.916% { opacity: 0; }
+  33.56% { opacity: 1; }
+  84.615% { opacity: 1; }
+  86.404% { opacity: 0.35; }
+  94.991% { opacity: 0.35; }
+  97.496% { opacity: 0; }
   100% { opacity: 0; }
 }
 #va-r-val-B { animation-name: va-r-val-B; opacity: 0.35; }
 @keyframes va-r-val-B {
   0% { opacity: 0; }
-  65.808% { opacity: 0; }
-  66.651% { opacity: 1; }
-  79.859% { opacity: 1; }
-  82.201% { opacity: 0.35; }
-  93.443% { opacity: 0.35; }
-  96.721% { opacity: 0; }
+  41.682% { opacity: 0; }
+  42.326% { opacity: 1; }
+  84.615% { opacity: 1; }
+  86.404% { opacity: 0.35; }
+  94.991% { opacity: 0.35; }
+  97.496% { opacity: 0; }
   100% { opacity: 0; }
 }
-#va-r-glow { animation-name: va-r-glow; stroke-dasharray: 323.573 323.573; opacity: 1; stroke-dashoffset: 0; }
+#va-r-val-E { animation-name: va-r-val-E; opacity: 1; }
+@keyframes va-r-val-E {
+  0% { opacity: 0; }
+  52.057% { opacity: 0; }
+  52.701% { opacity: 1; }
+  94.991% { opacity: 1; }
+  97.496% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#va-r-val-E2 { animation-name: va-r-val-E2; opacity: 0.35; }
+@keyframes va-r-val-E2 {
+  0% { opacity: 0; }
+  60.823% { opacity: 0; }
+  61.467% { opacity: 1; }
+  84.615% { opacity: 1; }
+  86.404% { opacity: 0.35; }
+  94.991% { opacity: 0.35; }
+  97.496% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#va-r-val-F { animation-name: va-r-val-F; opacity: 1; }
+@keyframes va-r-val-F {
+  0% { opacity: 0; }
+  69.41% { opacity: 0; }
+  70.054% { opacity: 1; }
+  94.991% { opacity: 1; }
+  97.496% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#va-r-val-F2 { animation-name: va-r-val-F2; opacity: 0.35; }
+@keyframes va-r-val-F2 {
+  0% { opacity: 0; }
+  76.386% { opacity: 0; }
+  77.03% { opacity: 1; }
+  84.615% { opacity: 1; }
+  86.404% { opacity: 0.35; }
+  94.991% { opacity: 0.35; }
+  97.496% { opacity: 0; }
+  100% { opacity: 0; }
+}
+#va-r-glow { animation-name: va-r-glow; stroke-dasharray: 323.366 323.366; opacity: 1; stroke-dashoffset: 0; }
 @keyframes va-r-glow {
-  0% { opacity: 0; stroke-dashoffset: 323.573; }
-  79.859% { opacity: 0; stroke-dashoffset: 323.573; }
-  80.094% { opacity: 1; }
-  84.543% { stroke-dashoffset: 0; }
-  93.443% { opacity: 1; }
-  96.721% { opacity: 0; }
+  0% { opacity: 0; stroke-dashoffset: 323.366; }
+  84.615% { opacity: 0; stroke-dashoffset: 323.366; }
+  84.794% { opacity: 1; }
+  88.193% { stroke-dashoffset: 0; }
+  94.991% { opacity: 1; }
+  97.496% { opacity: 0; }
   100% { opacity: 0; stroke-dashoffset: 0; }
 }
-#va-r-goal { animation-name: va-r-goal; transform-box: view-box; transform-origin: 350px 150px; opacity: 1; transform: scale(1); }
+#va-r-goal { animation-name: va-r-goal; transform-box: view-box; transform-origin: 350px 128px; opacity: 1; transform: scale(1); }
 @keyframes va-r-goal {
   0% { opacity: 0; transform: scale(0.6); }
-  84.543% { opacity: 0; transform: scale(0.6); }
-  85.105% { transform: scale(1.15); }
-  85.386% { opacity: 1; }
-  85.761% { transform: scale(1); }
-  96.721% { opacity: 1; }
-  98.126% { opacity: 0; }
+  88.193% { opacity: 0; transform: scale(0.6); }
+  88.623% { transform: scale(1.15); }
+  88.837% { opacity: 1; }
+  89.123% { transform: scale(1); }
+  97.496% { opacity: 1; }
+  98.569% { opacity: 0; }
   100% { opacity: 0; transform: scale(1); }
 }
 #va-r-time { animation-name: va-r-time; opacity: 1; }
 @keyframes va-r-time {
   0% { opacity: 0; }
-  85.948% { opacity: 0; }
-  87.354% { opacity: 1; }
-  93.443% { opacity: 1; }
-  96.721% { opacity: 0; }
+  89.267% { opacity: 0; }
+  90.34% { opacity: 1; }
+  94.991% { opacity: 1; }
+  97.496% { opacity: 0; }
   100% { opacity: 0; }
 }
 
