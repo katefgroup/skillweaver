@@ -1,0 +1,260 @@
+{
+  "_": "Hand-picked passages for tools/make_tree_replay.py. Every quote is checked word for word against the run's planner log. 'split' is the partition that candidate's own reasoning used: lines at constant y (left to right) or x (back to front), in metres.",
+  "notes": [
+    "The planner proposes three picks of the left pot from the initial state.",
+    "Two pots must share one stove, so the planner splits its surface. Two of the three placements hold.",
+    "The less-visited pick now has the higher UCB. Its placements aim farther back on the stove, and all three topple the pot.",
+    "The search returns to the stronger branch, where one pot is already on the stove, and picks up the second.",
+    "The second pot goes to the other side of the stove, at the 2/3 mark. One placement topples it; the other two finish the task."
+  ],
+  "surface": "stove",
+  "levels": {
+    "1": "left pot",
+    "2": "left pot",
+    "3": "right pot",
+    "4": "right pot"
+  },
+  "asks": {
+    "1": "which object to grasp",
+    "2": "where to put the pot",
+    "3": "which object to grasp",
+    "4": "where to put the pot"
+  },
+  "heeds": {
+    "2": {
+      "skill": "place tall unstable object upright",
+      "ground": "partition surface for multi object placement",
+      "execute": "partition surface for multi object placement",
+      "verify": "place tall unstable object upright"
+    },
+    "4": {
+      "skill": "place tall unstable object upright",
+      "ground": "partition surface for multi object placement",
+      "execute": "partition surface for multi object placement",
+      "verify": "place tall unstable object upright"
+    }
+  },
+  "initial": "Initial state: two moka pots on the table, the stove empty",
+  "frame": [
+    112,
+    158,
+    300
+  ],
+  "nodes": {
+    "1": {
+      "skill": [
+        "The first logical step is to get control of one of the moka pots. I will start with the left moka pot."
+      ]
+    },
+    "11": {
+      "skill": [
+        "The logical first step is to pick up one of the moka pots. I will start with the left moka pot as specified in the first part of the instruction."
+      ]
+    },
+    "15": {
+      "skill": [
+        "Since the gripper is currently empty, the immediate next logical step is to pick up the left moka pot."
+      ]
+    },
+    "2": {
+      "skill": [
+        "The guidance mandates using an orientation-aware skill for such objects."
+      ],
+      "point": [
+        "The provided guidance states that for placing two objects, I should partition the surface at the 1/3 and 2/3 marks."
+      ],
+      "how": "1/3 mark, left to right",
+      "split": {
+        "y": [
+          [
+            "1/3",
+            0.004
+          ],
+          [
+            "2/3",
+            0.071
+          ]
+        ]
+      }
+    },
+    "9": {
+      "skill": [
+        "This is crucial for stability, as per the guidance for tall objects."
+      ],
+      "point": [
+        "The guidance states that for two objects, I should partition the surface and place them near the 1/3 and 2/3 marks."
+      ],
+      "how": "1/3 mark, left to right",
+      "split": {
+        "y": [
+          [
+            "1/3",
+            0.004
+          ],
+          [
+            "2/3",
+            0.071
+          ]
+        ]
+      }
+    },
+    "10": {
+      "skill": [
+        "According to the guidance, for tall objects like a moka pot, an orientation-aware placement skill must be used to ensure it lands upright."
+      ],
+      "point": [
+        "I'll choose to place the left moka pot on the back-left quadrant and the right moka pot on the front-right quadrant later."
+      ],
+      "how": "Back-left quadrant",
+      "split": {
+        "y": [
+          [
+            "",
+            0.037
+          ]
+        ],
+        "x": [
+          [
+            "",
+            0.751
+          ]
+        ]
+      }
+    },
+    "12": {
+      "skill": [
+        "According to the guidance, for tall objects like a moka pot, an orientation-aware skill is required."
+      ],
+      "point": [
+        "The guidance suggests using 1/3 and 2/3 marks for partitioning when placing two objects."
+      ],
+      "how": "1/3 mark, farther back",
+      "split": {
+        "y": [
+          [
+            "1/3",
+            0.004
+          ],
+          [
+            "2/3",
+            0.071
+          ]
+        ]
+      }
+    },
+    "13": {
+      "skill": [
+        "According to the guidance, an orientation-aware skill is required for tall objects."
+      ],
+      "point": [
+        "A good way to partition for two objects is to place them at the center of the first half and the center of the second half of the surface."
+      ],
+      "how": "Center of the left half",
+      "split": {
+        "y": [
+          [
+            "",
+            0.037
+          ]
+        ]
+      }
+    },
+    "14": {
+      "skill": [
+        "A simple drop would likely cause it to topple over. Therefore, an orientation-aware placement skill is necessary."
+      ],
+      "point": [
+        "According to the guidance, I must partition the surface area for the two objects.",
+        "I will partition the surface along the X-axis to place the two pots."
+      ],
+      "how": "Back half, not left",
+      "split": {
+        "x": [
+          [
+            "",
+            0.8005
+          ]
+        ]
+      }
+    },
+    "3": {
+      "skill": [
+        "To do this, the robot must first pick it up from the table."
+      ]
+    },
+    "7": {
+      "skill": [
+        "To deposit it onto the stove, the robot must first pick it up from the table."
+      ]
+    },
+    "8": {
+      "skill": [
+        "The first step in depositing an object is to pick it up."
+      ]
+    },
+    "4": {
+      "skill": [
+        "This directly aligns with the guidance for placing tall objects."
+      ],
+      "point": [
+        "According to the guidance, I will use the 1/3 and 2/3 marks.",
+        "As this is the second object, I will assign it the second position."
+      ],
+      "how": "2/3 mark, centered",
+      "split": {
+        "y": [
+          [
+            "1/3",
+            0.004
+          ],
+          [
+            "2/3",
+            0.071
+          ]
+        ]
+      }
+    },
+    "5": {
+      "skill": [
+        "Therefore, a simple drop is not suitable. I must choose a skill that controls the object's orientation to ensure a stable, upright placement."
+      ],
+      "point": [
+        "The guidance states that for placing two objects, I should partition the surface area and use locations near the 1/3 and 2/3 marks."
+      ],
+      "how": "2/3 mark, in line with the first pot",
+      "split": {
+        "y": [
+          [
+            "1/3",
+            0.004
+          ],
+          [
+            "2/3",
+            0.071
+          ]
+        ]
+      }
+    },
+    "6": {
+      "skill": [
+        "According to the guidance, for objects whose height is greater than 1.5x their base, an orientation-aware skill must be used."
+      ],
+      "point": [
+        "Following the partitioning guidance, I will find a position that is somewhat symmetric to the first pot's location."
+      ],
+      "how": "2/3 mark, beside the first pot",
+      "split": {
+        "y": [
+          [
+            "1/3",
+            0.004
+          ],
+          [
+            "2/3",
+            0.071
+          ]
+        ]
+      }
+    }
+  }
+}

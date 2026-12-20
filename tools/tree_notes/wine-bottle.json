@@ -1,0 +1,115 @@
+{
+  "_": "Hand-picked passages for tools/make_tree_replay.py. Every quote is checked word for word against the run's planner log. 'lying': the target is a pose, so the bottle is outlined at the target, along the drawer axis its alignment names. 'split' is that axis, labelled with the drawer's outer size along it (AABB in the planner prompt).",
+  "notes": [
+    "The planner proposes two picks of the bottle. Both succeed, and the verifier already warns that the bottle is taller than the drawer.",
+    "Both candidates lay the bottle on its side, but along different axes. Along the 17 cm side, the 16 cm bottle comes to rest on the drawer front. Along the 22 cm side, it lies flat.",
+    "The search goes on from the flat placement. Both pushes close the drawer and finish the task."
+  ],
+  "levels": {
+    "1": "bottle",
+    "2": "bottle",
+    "3": "drawer"
+  },
+  "asks": {
+    "1": "which object to grasp",
+    "2": "where to put the bottle, and which way it lies",
+    "3": "which drawer to push"
+  },
+  "heeds": {
+    "2": {
+      "skill": "verify stowed height in closable containers",
+      "ground": "lay tall objects down in shallow drawers",
+      "execute": "lay tall objects down in shallow drawers",
+      "verify": "verify stowed height in closable containers"
+    },
+    "3": {
+      "verify": "verify drawer is fully closed"
+    }
+  },
+  "initial": "Initial state: a wine bottle on the table beside a cabinet whose bottom drawer is open",
+  "surface": "drawer_2",
+  "lying": true,
+  "dx": 130,
+  "width": 752,
+  "card": [
+    478,
+    150,
+    748,
+    490
+  ],
+  "frame": [
+    212,
+    170,
+    300
+  ],
+  "zoom": [
+    280,
+    215,
+    200
+  ],
+  "nodes": {
+    "1": {
+      "skill": [
+        "The logical first step to achieve this is to gain control of the wine bottle."
+      ]
+    },
+    "6": {
+      "skill": [
+        "To relocate the wine bottle, the robot must first gain control of it."
+      ]
+    },
+    "2": {
+      "skill": [
+        "It allows for precise placement with a desired orientation, ensuring the bottle is laid on its side to fit within the drawer's height constraints."
+      ],
+      "point": [
+        "Aligning the bottle's length along the drawer's longest horizontal dimension (its x-axis) is a stable and logical choice."
+      ],
+      "how": "On its side, front to back",
+      "split": {
+        "x": [
+          [
+            "17 cm",
+            0.65
+          ]
+        ]
+      }
+    },
+    "3": {
+      "skill": [
+        "Given the height constraint highlighted in the reflection, a simple placement is insufficient. The bottle must be oriented to lie flat (on its side) within the drawer."
+      ],
+      "point": [
+        "The bottle cannot fit upright (0.157m > 0.069m).",
+        "A common way to place a bottle in a drawer is to lay it parallel to the front of the drawer."
+      ],
+      "how": "On its side, parallel to the front",
+      "split": {
+        "y": [
+          [
+            "22 cm",
+            0.138
+          ]
+        ]
+      }
+    },
+    "4": {
+      "skill": [
+        "The close_drawer skill primitive is designed specifically for this action."
+      ],
+      "point": [
+        "Drawer 2 is the bottom drawer and it is currently open, so it is the correct target for the \"Push in\" action."
+      ],
+      "how": "Bottom drawer"
+    },
+    "5": {
+      "skill": [
+        "The robot's gripper is currently empty, which is a prerequisite for this skill."
+      ],
+      "point": [
+        "Drawer 2 is the bottom drawer and it is open, making it the correct target for the action."
+      ],
+      "how": "Bottom drawer"
+    }
+  }
+}

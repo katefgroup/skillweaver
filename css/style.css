@@ -5727,3 +5727,1356 @@ td b {
   }
 }
 /* <<< MEMORY ABLATION <<< */
+
+/* ============================================================
+   Tree search replay (#tree) — markup from tools/make_tree_replay.py,
+   behaviour in js/tree.js. Hero palette: indigo selects, amber executes,
+   teal / rose for a score that rose / fell, amber glow for the answer,
+   and violet for memory.
+   ============================================================ */
+.ts-lead {
+  margin-bottom: 30px;
+}
+
+/* One per task: the instruction on the page, the search in the dark card. */
+.ts-item:not([hidden]) + .ts-item:not([hidden]) {
+  margin-top: 52px;
+}
+
+.ts {
+  background: var(--space);
+  color: var(--on-space);
+  border-radius: var(--radius);
+  padding: 20px 22px 18px;
+  --ts-line: #39424F;
+  --ts-panel: #121722;
+  --ts-mem: #C9A2FF;
+  color-scheme: dark;
+}
+
+.ts-task {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.18rem;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+
+.ts-task span {
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin-right: 12px;
+}
+
+.ts-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.ts-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ts-level {
+  font-family: var(--body);
+  font-size: 14px;
+  fill: var(--on-space-mute);
+}
+
+.ts-level__skill {
+  fill: var(--on-space);
+  font-weight: 700;
+}
+
+/* ---- edges ---- */
+.ts-edge,
+.ts-node {
+  transition: opacity 0.45s ease;
+}
+
+.ts-edge path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.ts-edge__base {
+  stroke: var(--ts-line);
+  stroke-width: 1.8;
+}
+
+.ts-edge__flow {
+  stroke-width: 3;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+
+.ts-edge.is-select .ts-edge__flow {
+  stroke: var(--indigo);
+  opacity: 1;
+  animation: ts-draw 0.8s ease-out both;
+}
+
+.ts-edge.is-new .ts-edge__flow {
+  stroke: var(--amber);
+  opacity: 1;
+  animation: ts-draw 1s ease-out both;
+}
+
+.ts-edge.is-lit .ts-edge__flow {
+  stroke: #FFFFFF;
+  stroke-dashoffset: 0;
+  opacity: 0.85;
+}
+
+.ts-edge.is-backup .ts-edge__flow {
+  stroke: var(--teal);
+  opacity: 1;
+  animation: ts-back 1.1s ease-in-out both;
+}
+
+.ts-edge.is-final .ts-edge__flow {
+  stroke: var(--amber);
+  stroke-width: 3.4;
+  stroke-dashoffset: 0;
+  opacity: 1;
+  filter: drop-shadow(0 0 6px rgba(255, 176, 32, 0.5));
+}
+
+@keyframes ts-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* Scores travel up: the stroke leaves the child end and drains to the root. */
+@keyframes ts-back {
+  from { stroke-dashoffset: -1; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* ---- nodes ---- */
+.ts-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.ts-node__bg {
+  fill: #161C27;
+}
+
+.ts-node__ring {
+  fill: none;
+  stroke: #8892A6;
+  stroke-width: 2;
+  transition: stroke 0.3s ease, stroke-width 0.3s ease;
+}
+
+.ts-node image {
+  transition: opacity 0.5s ease;
+}
+
+.ts-node--up .ts-node__ring { stroke: var(--teal); }
+.ts-node--down .ts-node__ring { stroke: var(--rose); }
+.ts-node--goal .ts-node__ring { stroke: var(--amber); stroke-width: 3; }
+.ts-node--down image { opacity: 0.62; }
+
+.ts-node__score rect { fill: #8892A6; }
+.ts-node--up .ts-node__score rect { fill: var(--teal); }
+.ts-node--down .ts-node__score rect { fill: var(--rose); }
+.ts-node--goal .ts-node__score rect { fill: var(--amber); }
+
+.ts-node__score text {
+  font-family: var(--mono);
+  font-size: 16px;
+  font-weight: 700;
+  text-anchor: middle;
+  fill: var(--space);
+}
+
+.ts-node__stat {
+  font-family: var(--mono);
+  font-size: 14px;
+  text-anchor: middle;
+  fill: #A6AFBE;
+}
+
+.ts-node__stat.is-ucb {
+  fill: #A9AEFB;
+  font-weight: 700;
+}
+
+.ts-node.is-path .ts-node__ring {
+  stroke: var(--indigo);
+  stroke-width: 3.5;
+}
+
+[data-phase="backup"] .ts-node.is-path .ts-node__ring {
+  stroke: var(--teal);
+}
+
+.ts-node.is-leaf .ts-node__ring {
+  stroke: var(--indigo);
+  stroke-width: 4;
+}
+
+.ts-node.is-running image,
+.ts-node.is-running .ts-node__score {
+  opacity: 0;
+}
+
+.ts-node.is-running .ts-node__ring {
+  stroke: var(--amber);
+  stroke-dasharray: 7 5;
+  animation: ts-march 0.9s linear infinite;
+}
+
+@keyframes ts-march {
+  to { stroke-dashoffset: -24; }
+}
+
+.ts-node:hover .ts-node__ring,
+.ts-node.is-hover .ts-node__ring,
+.ts-node:focus-visible .ts-node__ring,
+.ts-node.is-open .ts-node__ring {
+  stroke: #FFFFFF;
+  stroke-width: 4;
+}
+
+.ts-edge.is-dim,
+.ts-node.is-dim {
+  opacity: 0.3;
+}
+
+.ts-node.is-dim.is-open,
+.ts-node.is-dim:hover {
+  opacity: 1;
+}
+
+.ts-edge.is-off,
+.ts-node.is-off {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---- side panel ---- */
+.ts-head__title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.ts-head__title span {
+  color: var(--on-space-mute);
+}
+
+.ts-head__note {
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: #C5CCD8;
+  margin: 6px 0 12px;
+  min-height: 3em;
+}
+
+.ts-phases {
+  list-style: none;
+  display: flex;
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 0;
+}
+
+.ts-phases li {
+  flex: 1 1 auto;
+  border-radius: 6px;
+  background: var(--ts-panel);
+  color: #8892A6;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.ts-phases button {
+  width: 100%;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  padding: 6px 5px;
+  cursor: pointer;
+}
+
+.ts-phases li.is-done { color: #C5CCD8; }
+.ts-phases li:hover { color: #FFFFFF; }
+.ts-phases li.is-on { color: var(--space); }
+.ts-phases li.is-on button { font-weight: 600; }
+.ts-phases li.is-on:nth-child(1) { background: #A9AEFB; }
+.ts-phases li.is-on:nth-child(2) { background: var(--ts-mem); }
+.ts-phases li.is-on:nth-child(3),
+.ts-phases li.is-on:nth-child(4) { background: #FFD27A; }
+.ts-phases li.is-on:nth-child(5) { background: var(--amber); }
+.ts-phases li.is-on:nth-child(6) { background: #F3F6FA; }
+.ts-phases li.is-on:nth-child(7) { background: var(--teal); }
+
+/* Every view shares one cell, so switching between them never moves the page. */
+.ts-stage {
+  display: grid;
+  position: relative;
+}
+
+.ts-stage > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.ts-stage > .is-on {
+  visibility: visible;
+  opacity: 1;
+}
+
+.ts-cands {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.ts-cand {
+  display: grid;
+  grid-template-columns: 138px minmax(0, 1fr);
+  gap: 14px;
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  padding: 8px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ts-panel);
+  cursor: pointer;
+}
+
+.ts-cand :is(.ts-cand__clip, .ts-cand__body, .ts-cand__goal, .ts-cand__verdict) {
+  display: block;
+}
+
+.ts-cand:hover {
+  background: #1D2535;
+  box-shadow: 0 0 0 1.5px #4A5568;
+}
+
+.ts-cand__clip video,
+.ts-final__clip video,
+.ts-inspect__clip video,
+.ts-inspect__clip img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 7px;
+}
+
+/* ---- outcome still over the finished clip ---- */
+.ts-cand__clip {
+  position: relative;
+  align-self: start;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: 7px;
+}
+
+.ts-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.ts-cand__clip img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 7px;
+  transition: opacity 0.35s ease;
+}
+
+[data-phase="execute"] .ts-cand__clip img {
+  opacity: 0;
+}
+
+.ts-cand__act {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 2px 0 5px;
+}
+
+.ts-chip {
+  flex: none;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--amber);
+  border: 1px solid rgba(255, 176, 32, 0.45);
+  border-radius: 5px;
+  padding: 4px 7px;
+}
+
+.ts-target {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--on-space-mute);
+}
+
+.ts-echo {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ts-mem);
+}
+
+.ts-cand__goal {
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.38;
+  margin: 0;
+}
+
+.ts-cand__score {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 4px;
+}
+
+.ts-score {
+  flex: 1;
+  height: 5px;
+  border-radius: 3px;
+  background: #2A3240;
+  overflow: hidden;
+}
+
+.ts-score i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--teal);
+}
+
+.ts-score--down i { background: var(--rose); }
+.ts-score--goal i { background: var(--amber); }
+
+.ts-num {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--teal);
+}
+
+.ts-num--down { color: #FF8A9B; }
+.ts-num--goal { color: var(--amber); }
+
+.ts-cand__why {
+  font-size: 0.8rem;
+  line-height: 1.42;
+  color: #AEB7C6;
+  margin: 0;
+}
+
+.ts-cands--few .ts-cand .ts-cand__why {
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+}
+
+.ts-cand .ts-cand__why {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.ts-cand__verdict {
+  transition: opacity 0.4s ease;
+}
+
+[data-phase="execute"] .ts-cand__verdict {
+  opacity: 0;
+}
+
+/* ---- the state being expanded ---- */
+.ts-pick {
+  align-content: start;
+  justify-items: center;
+  display: grid;
+  gap: 14px;
+}
+
+.ts-pick img {
+  width: 280px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  outline: 3px solid var(--indigo);
+  outline-offset: -1px;
+}
+
+.ts-ucb {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.ts-ucb li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--on-space-mute);
+}
+
+.ts-ucb span {
+  width: 4.2em;
+}
+
+.ts-ucb b {
+  font-family: var(--mono);
+  font-weight: 400;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--ts-panel);
+}
+
+.ts-ucb .is-pick {
+  font-weight: 700;
+  color: var(--space);
+  background: #A9AEFB;
+}
+
+/* ---- accepted path ---- */
+.ts-final {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.ts-final__clip {
+  max-width: 300px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.ts-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.ts-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  font: inherit;
+  font-size: 0.86rem;
+  text-align: left;
+  color: #AEB7C6;
+  background: none;
+  border: 0;
+  border-radius: 7px;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+
+.ts-step:hover,
+.ts-steps .is-on .ts-step {
+  color: var(--on-space);
+  background: var(--ts-panel);
+}
+
+/* ---- one node ---- */
+.ts-inspect {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-right: 8px;
+}
+
+.ts-back,
+.ts-crumb,
+.ts-kid,
+.ts-used,
+.ts-tool,
+.ts-nudge {
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--on-space);
+  background: var(--ts-panel);
+  border: 1px solid var(--hairline-dark);
+  border-radius: 7px;
+  padding: 6px 11px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+:is(.ts-back, .ts-crumb, .ts-kid, .ts-used, .ts-tool, .ts-nudge):hover {
+  background: #232C3D;
+  border-color: #5B667A;
+}
+
+.ts-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 10px 0 12px;
+}
+
+.ts-crumb {
+  padding: 4px 9px;
+  color: #AEB7C6;
+}
+
+.ts-crumb.is-on {
+  color: var(--space);
+  background: var(--on-space);
+}
+
+.ts-kids {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 0.8rem;
+  color: var(--on-space-mute);
+}
+
+.ts-kids span {
+  flex: 1 0 100%;
+}
+
+.ts-kid {
+  font-family: var(--body);
+  padding: 4px 9px;
+}
+
+.ts-kid.ts-num--up { color: var(--teal); }
+.ts-kid.ts-num--down { color: #FF8A9B; }
+.ts-kid.ts-num--goal { color: var(--amber); }
+
+.ts-used {
+  display: block;
+  width: 100%;
+  text-align: left;
+  color: var(--ts-mem);
+  margin-bottom: 6px;
+}
+
+.ts-inspect__top {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 14px;
+}
+
+.ts-reflect h4 {
+  font-family: var(--display);
+  font-size: 0.95rem;
+  margin: 16px 0 6px;
+}
+
+.ts-reflect p {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: #C5CCD8;
+  margin: 0 0 10px;
+}
+
+/* ---- memory: the card in the tree, and what it retrieves ---- */
+.ts-tree {
+  position: relative;
+}
+
+.ts-mem {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(201, 162, 255, 0.32);
+  background: #14131F;
+  color: #B9B3C9;
+  cursor: pointer;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+}
+
+.ts-mem:hover {
+  border-color: var(--ts-mem);
+}
+
+.ts-mem p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 8px;
+  font-size: 0.74rem;
+  margin: 0;
+}
+
+.ts-mem b {
+  font-family: var(--display);
+  font-size: 0.9rem;
+  color: var(--ts-mem);
+}
+
+.ts-mem ul {
+  list-style: none;
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+}
+
+.ts-mem li {
+  font-size: 0.78rem;
+  line-height: 1.35;
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: rgba(201, 162, 255, 0.08);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.ts-mem.is-on {
+  border-color: var(--ts-mem);
+  box-shadow: 0 0 22px rgba(201, 162, 255, 0.28);
+}
+
+.ts-mem li.is-lit {
+  color: #FFFFFF;
+  background: rgba(201, 162, 255, 0.24);
+}
+
+.ts-link {
+  fill: none;
+  stroke: var(--ts-mem);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ts-link.is-on {
+  opacity: 1;
+  filter: drop-shadow(0 0 6px rgba(201, 162, 255, 0.6));
+  animation: ts-draw 1s ease-out 0.25s both;
+}
+
+.ts-recall {
+  display: grid;
+  gap: 11px;
+  align-content: start;
+}
+
+.ts-lib {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+}
+
+.ts-lib li {
+  font-size: 0.72rem;
+  line-height: 1.3;
+  color: #7F899B;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--ts-panel);
+}
+
+.ts-lib .is-hit {
+  color: #1B1229;
+  font-weight: 600;
+  background: var(--ts-mem);
+}
+
+.ts-inspect .ts-recall {
+  margin-top: 12px;
+}
+
+.ts-entry {
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: #1A1728;
+}
+
+.ts-entry h5 {
+  font-family: var(--display);
+  font-size: 0.9rem;
+  line-height: 1.3;
+  color: var(--ts-mem);
+  margin: 0 0 4px;
+}
+
+.ts-entry p {
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: #C5CCD8;
+  margin: 0;
+}
+
+/* Three or more at once: the gist here, the full text one click away. */
+.ts-recall--many .ts-entry p:not(.ts-entry__uses) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.ts-entry .ts-entry__uses {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  color: var(--on-space-mute);
+  margin-top: 7px;
+}
+
+.ts-entry__uses b {
+  font-weight: 600;
+  color: var(--on-space);
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: rgba(201, 162, 255, 0.18);
+}
+
+/* ---- the planner's two layers ---- */
+.ts-plan {
+  display: grid;
+  gap: 9px;
+  align-content: start;
+}
+
+.ts-menu {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+}
+
+.ts-menu li {
+  font-size: 0.75rem;
+  color: #7F899B;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid #2A3240;
+}
+
+.ts-menu .is-pick {
+  font-weight: 600;
+  color: var(--space);
+  background: var(--amber);
+  border-color: var(--amber);
+}
+
+.ts-heed {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 9px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ts-mem);
+  padding: 7px 11px;
+  margin: 0;
+  border-radius: 8px;
+  background: rgba(201, 162, 255, 0.13);
+}
+
+.ts-heed span {
+  font-weight: 400;
+  color: #B9B3C9;
+}
+
+.ts-say {
+  display: block;
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ts-panel);
+  cursor: pointer;
+}
+
+.ts-say:hover {
+  background: #1D2535;
+}
+
+.ts-say b {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.38;
+  margin-bottom: 4px;
+}
+
+.ts q {
+  display: block;
+  quotes: none;
+  font-family: var(--serif);
+  font-size: 0.9rem;
+  line-height: 1.42;
+  color: #C5CCD8;
+}
+
+.ts .ts-plain {
+  font-family: var(--body);
+  font-size: 0.82rem;
+  color: #AEB7C6;
+}
+
+.ts mark {
+  color: var(--ts-mem);
+  background: none;
+  font-weight: 600;
+}
+
+.ts-plan .ts-cand q {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+  font-size: 0.86rem;
+}
+
+.ts-plan .ts-cand__goal + .ts-cand__act {
+  margin: 1px 0 3px;
+}
+
+/* ---- where it aimed: partition in memory violet, target in amber ---- */
+.ts-over,
+.ts-zoom {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.ts-over {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.ts-over.is-off {
+  opacity: 0;
+}
+
+.ts :is(.ts-over, .ts-zoom) :is(path, polygon, rect, circle) {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.ts .ts-surface {
+  stroke: #B27BFF;
+  stroke-width: 1.6;
+}
+
+.ts .ts-split {
+  stroke: #9747FF;
+  stroke-width: 2.4;
+  stroke-dasharray: 5 3;
+}
+
+.ts-split__t {
+  font-family: var(--body);
+  font-size: 15.5px;
+  font-weight: 700;
+  text-anchor: middle;
+  fill: #7A2BF0;
+  stroke: #FFFFFF;
+  stroke-width: 4px;
+  paint-order: stroke;
+}
+
+.ts .ts-aim {
+  stroke: #FF8A00;
+  stroke-width: 2.4;
+}
+
+.ts polygon.ts-aim {
+  fill: rgba(255, 160, 20, 0.42);
+}
+
+/* A pose: outline only, so where the object ended up stays visible inside it. */
+.ts polygon.ts-aim--pose {
+  fill: none;
+}
+
+.ts-zoom polygon.ts-aim--pose {
+  fill: rgba(255, 160, 20, 0.3);
+}
+
+.ts circle.ts-aim__dot {
+  fill: #FF8A00;
+  stroke: #FFFFFF;
+  stroke-width: 1.2;
+}
+
+.ts-node.is-ghost :is(image, .ts-node__score) {
+  opacity: 0;
+}
+
+.ts-node.is-ghost .ts-node__ring {
+  stroke: #FFD27A;
+  stroke-width: 1.6;
+  stroke-dasharray: 3 5;
+}
+
+.ts-edge.is-ghost .ts-edge__base {
+  stroke: #FFD27A;
+  stroke-dasharray: 3 6;
+}
+
+.ts-final__clip,
+.ts-inspect__clip {
+  position: relative;
+  align-self: start;
+}
+
+.ts-layers h5 {
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin: 10px 0 4px;
+}
+
+.ts-layers summary {
+  font-size: 0.78rem;
+  color: var(--on-space-mute);
+  margin-top: 5px;
+  cursor: pointer;
+}
+
+.ts-layers details p {
+  font-size: 0.8rem;
+  white-space: pre-line;
+  padding: 8px 11px;
+  margin-top: 6px;
+  border-radius: 8px;
+  background: var(--ts-panel);
+  overflow-wrap: anywhere;
+}
+
+/* ---- hover preview ---- */
+.ts-hint {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  max-width: 13em;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  text-align: right;
+  color: var(--on-space-mute);
+  margin: 0;
+}
+
+.ts-peek {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  width: 208px;
+  padding: 9px;
+  border-radius: 11px;
+  border: 1px solid #4A5568;
+  background: #1A2130;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.ts-peek.is-on {
+  visibility: visible;
+  opacity: 1;
+}
+
+.ts-peek video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 7px;
+}
+
+.ts-peek .ts-cand__clip {
+  margin-bottom: 8px;
+}
+
+.ts-peek .ts-cand__goal {
+  font-size: 0.8rem;
+}
+
+.ts-peek .ts-cand__score {
+  margin: 6px 0 0;
+}
+
+/* ---- controls ---- */
+.ts-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--hairline-dark);
+}
+
+.ts-play {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--on-space);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.ts-play::before {
+  content: "";
+  width: 14px;
+  height: 16px;
+  background: var(--space);
+  clip-path: polygon(12% 0, 100% 50%, 12% 100%);
+}
+
+.ts-play.is-playing::before {
+  clip-path: polygon(0 0, 34% 0, 34% 100%, 66% 100%, 66% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.ts-nudge {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  font-size: 1.15rem;
+  line-height: 1;
+  padding: 0 0 2px;
+  border-radius: 50%;
+}
+
+.ts-tool {
+  flex: none;
+  min-width: 44px;
+}
+
+.ts-tool--main {
+  min-width: 9.2em;
+  font-weight: 600;
+  color: var(--space);
+  background: var(--on-space);
+}
+
+.ts-tool--main:hover {
+  background: #FFFFFF;
+}
+
+.ts-track {
+  position: relative;
+  flex: 1;
+  display: flex;
+  gap: 6px;
+  margin: 0 8px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.ts-knob {
+  position: absolute;
+  top: 8px;
+  width: 16px;
+  height: 16px;
+  margin: -5.5px 0 0 -8px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+  transition: left 0.25s ease;
+}
+
+.ts.is-dragging,
+.ts.is-dragging .ts-track,
+.ts.is-dragging .ts-seg {
+  cursor: grabbing;
+}
+
+.ts.is-dragging .ts-knob {
+  transition: none;
+}
+
+.ts-seg {
+  flex: 1;
+  font: inherit;
+  font-size: 0.78rem;
+  color: var(--on-space-mute);
+  background: none;
+  border: 0;
+  padding: 8px 0 0;
+  text-align: left;
+  cursor: inherit;
+}
+
+.ts-seg i {
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+  margin-bottom: 6px;
+  background: linear-gradient(var(--on-space), var(--on-space)) left / 0 100% no-repeat #2A3240;
+  transition: background-size 0.3s ease;
+}
+
+.ts-seg.is-done i { background-size: 100% 100%; }
+.ts-seg.is-on i { background-size: calc(var(--at, 1) * 100%) 100%; }
+.ts-seg:last-child i { background-image: linear-gradient(var(--amber), var(--amber)); }
+.ts-seg:hover,
+.ts-seg.is-on { color: var(--on-space); }
+
+.ts :is(button, .ts-cand):focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 2px;
+}
+
+@media (max-width: 960px) {
+  .ts {
+    padding: 16px 14px;
+  }
+
+  .ts-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  /* Too small to read here: drop the labels and let the tree use their room. */
+  .ts-level,
+  .ts-node__stat {
+    display: none;
+  }
+
+  .ts-svg {
+    width: 110%;
+    margin-left: -10%;
+  }
+
+  .ts-node__score rect {
+    transform: scale(1.35);
+  }
+
+  .ts-node__score text {
+    font-size: 23px;
+  }
+
+  .ts-cand {
+    grid-template-columns: 108px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .ts-phases button {
+    font-size: 0.64rem;
+    padding: 6px 2px;
+  }
+
+  .ts-inspect__top {
+    grid-template-columns: 130px minmax(0, 1fr);
+  }
+
+  /* The memory card leaves the tree and sits under it. */
+  .ts-mem {
+    position: static;
+    width: auto !important;
+    height: auto !important;
+    margin-top: 10px;
+  }
+
+  .ts-hint,
+  .ts-link {
+    display: none;
+  }
+
+  .ts-phases {
+    gap: 4px;
+  }
+
+  .ts-bar {
+    flex-wrap: wrap;
+  }
+
+  .ts-track {
+    order: 5;
+    flex: 1 0 100%;
+    margin: 0;
+  }
+
+  .ts-tool--main {
+    margin-left: auto;
+  }
+
+  .ts-seg {
+    font-size: 0.68rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .ts-link,
+  .ts-edge.is-select .ts-edge__flow,
+  .ts-edge.is-new .ts-edge__flow,
+  .ts-edge.is-backup .ts-edge__flow {
+    stroke-dashoffset: 0;
+  }
+}
