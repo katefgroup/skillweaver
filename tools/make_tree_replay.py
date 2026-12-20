@@ -75,6 +75,22 @@ def passage(text, title):
     return m[1].strip() if m else text
 
 
+def verdict_of(text):
+    """The subgoal verifier's report on one step: what it saw, its two calls, why."""
+    text = clean(text)
+    saw, _, rest = text.partition("\n")
+    done = re.search(r"^\s*(?:Subgoal )?Complet(?:ion|ed):\s*(.*)$", rest, re.M)
+    safe = re.search(r"^\s*(?:Safety|Action Safety|Action is Safe):\s*(.*)$", rest, re.M)
+    # Every call has to be stated outright, one way or the other.
+    if not done or not safe or not re.match(r"(?:yes|no|safe|unsafe)\b|.*\b(?:un)?safe\b", safe[1], re.I) \
+            or not re.match(r"(?:yes|no)\b|.*\b(?:in)?complete", done[1], re.I):
+        sys.exit(f"cannot read the subgoal verifier's report: {text[:300]!r}")
+    return dict(saw=saw.strip(),
+                done=not re.search(r"^no\b|\bnot (?:been )?(?:fully )?complete|\bincomplete", done[1], re.I),
+                safe=not re.search(r"^no\b|\bnot safe|\bunsafe", safe[1], re.I),
+                text=re.sub(r"\n\s*\n+", "\n", rest).strip())
+
+
 class Camera:
     """Projects world points to pixels of the 512 px front view."""
 
@@ -167,6 +183,7 @@ def load(run):
             score=int(m[1]) if m else None,
             why=clean(re.sub(r"^\s*\d+[\s.]*(Explanation:|Reasoning:)?\s*", "", clean(raw))),
             reflection=clean(hist.get("reflection")),
+            check=verdict_of(hist["history_traj"][-1]) if hist.get("history_traj") else None,
             skill=plan.get("skill"), subgoal=clean(plan.get("subgoal")),
             target=act.get("point_3d"), asset=act.get("asset"), memory=mem,
             of=act.get("asset_object"), align=act.get("alignment"),
@@ -461,7 +478,7 @@ def main():
         if p:
             e.update(clip=n["clip"], skill=skill_name(n["skill"]), subgoal=n["subgoal"],
                      score=n["score"], before=p["score"] or 0, why=n["why"],
-                     reflection=n["reflection"], target=n["target"], recalled=n["recalled"],
+                     reflection=n["reflection"], check=n["check"], target=n["target"], recalled=n["recalled"],
                      fn=n["skill"], plan=n["plan"], mark=n["mark"])
         blob["nodes"][i] = e
     svg, (w, h) = tree_svg(a.name, nodes, pos, wins, levels, picked.get("width"))

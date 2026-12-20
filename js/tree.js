@@ -76,6 +76,7 @@
     let ch = 0, ph = 0, playing = false, held = still, near = false, speed = 2;
     let open = null;                                  // a node id, or 'memory'
     let exploring = false;
+    let leaf = null;                                  // the page of a node's card last read
     let timer = null, due = 0, left = 0;
 
     /* ---------- pieces ---------- */
@@ -658,7 +659,7 @@
       const body = el('div', 'ts-inspect__body', n.clip
         ? `<p class="ts-cand__act"><span class="ts-chip">${esc(n.skill)}</span>${goalAt(n)}</p>`
           + `<p class="ts-cand__goal">${esc(n.subgoal)}</p><p class="ts-cand__score">${verdict(n)}</p>`
-        : '<p class="ts-cand__goal">Initial state</p><p class="ts-cand__why">Every iteration starts its selection here.</p>');
+        : '<p class="ts-cand__goal">Initial state</p><p class="ts-cand__why">Every iteration starts its selection here. Open any other node to read what the planner, the verifier and the memory contributed to it.</p>');
       const kids = n.kids.filter((k) => !gNode[k].classList.contains('is-off') || exploring);
       if (kids.length) {
         const row = el('div', 'ts-kids', '<span>Tried next</span>');
@@ -668,19 +669,33 @@
       }
       const top = el('div', 'ts-inspect__top');
       top.append(box, body);
-      card.append(back(), nav, top);
+      card.append(...(exploring ? [] : [back()]), nav, top);      // the bar has the way back
+      const pages = [];
       if (n.plan) {
         const more = (text) => `<details><summary>Full reasoning</summary><p>${esc(text)}</p></details>`;
-        card.append(el('div', 'ts-reflect ts-layers', '<h4>Planner reasoning</h4>'
-          + `<h5>1. Skill: ${esc(skillName(n.fn))}</h5><q>${quote(n.plan.skill)}</q>${more(n.plan.why)}`
-          + `<h5>2. Parameters: ${esc(n.plan.how)}</h5>${n.plan.point.length ? `<q>${quote(n.plan.point)}</q>` : ''}${more(n.plan.ground)}`));
-      }
-      if (n.reflection) {
-        card.append(el('div', 'ts-reflect', `<h4>Verifier&rsquo;s reflection</h4>${
-          n.reflection.split(/\n\s*\n/).map((p) => `<p>${esc(p)}</p>`).join('')}`));
-        const used = el('div', 'ts-reflect', '<h4>Memories retrieved for this step</h4>');
-        n.recalled.forEach((k) => used.append(button('ts-used', esc(cap(k)), null, () => inspectMemory())));
-        card.append(used);
+        pages.push(['Planner', el('div', 'ts-reflect ts-layers', `<h5>1. Skill: ${esc(skillName(n.fn))}</h5><q>${quote(n.plan.skill)}</q>${more(n.plan.why)}`
+          + `<h5>2. Parameters: ${esc(n.plan.how)}</h5>${n.plan.point.length ? `<q>${quote(n.plan.point)}</q>` : ''}${more(n.plan.ground)}`)]);
+        const c = n.check;
+        const call = (ok, yes, no) => `<b class="ts-call ts-call--${ok ? 'yes' : 'no'}">${ok ? yes : no}</b>`;
+        pages.push(['Verifier', el('div', 'ts-reflect ts-layers',
+          `<h5>1. Subgoal verifier: this step</h5><p class="ts-calls">${call(c.done, 'Subgoal completed', 'Subgoal not completed')}${
+            call(c.safe, 'Safe', 'Unsafe')}</p><p>${esc(c.saw)}</p><details><summary>Full report</summary><p>${esc(c.text)}</p></details>`
+          + `<h5>2. Progress verifier: the branch so far</h5><p><b class="ts-num ts-num--${n.tone}">${n.before} &rarr; ${n.score}</b> &ensp;${esc(n.why)}</p>`
+          + `<h5>Reflection, passed to the next planning step</h5>${
+            n.reflection.split(/\n\s*\n/).map((p) => `<p>${esc(p)}</p>`).join('')}`)]);
+        pages.push(['Memory', el('div', 'ts-recall', n.recalled.map(entry).join(''))]);
+        // Opens on what the replay was showing, then stays on the page last chosen.
+        const turn = (name) => {
+          pages.forEach(([p, e], k) => {
+            e.hidden = p !== name;
+            tabs.children[k].classList.toggle('is-on', p === name);
+            tabs.children[k].setAttribute('aria-pressed', String(p === name));
+          });
+        };
+        const tabs = el('div', 'ts-pages');
+        pages.forEach(([p]) => tabs.append(button('', p, null, () => { leaf = p; turn(p); })));
+        card.append(tabs, ...pages.map((p) => p[1]));
+        turn(leaf || (!exploring && ch !== LAST && ph < AT.verify ? 'Planner' : 'Verifier'));
       }
       card.scrollTop = 0;
       render();

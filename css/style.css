@@ -6783,6 +6783,69 @@ td b {
   align-self: start;
 }
 
+/* ---- a node's card: planner, verifier, memory ---- */
+/* Exploring has no phases: their row stays, so the card keeps its height, and
+   the node's details move up into it. */
+[data-phase="explore"] .ts-phases {
+  visibility: hidden;
+}
+
+[data-phase="explore"] .ts-inspect {
+  top: -40px;
+}
+
+.ts-pages {
+  display: flex;
+  gap: 4px;
+  margin: 14px 0 4px;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--ts-panel);
+}
+
+.ts-pages button {
+  flex: 1;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #AEB7C6;
+  background: none;
+  border: 0;
+  border-radius: 7px;
+  padding: 7px 4px;
+  cursor: pointer;
+}
+
+.ts-pages button:hover { color: #FFFFFF; }
+
+.ts-pages button.is-on {
+  color: var(--space);
+  background: var(--on-space);
+  font-weight: 600;
+}
+
+.ts-inspect > [hidden] {
+  display: none;
+}
+
+.ts-calls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ts-call {
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 5px 8px;
+  border-radius: 5px;
+  border: 1px solid currentColor;
+}
+
+.ts-call--yes { color: var(--teal); }
+.ts-call--no { color: var(--rose); }
+
 .ts-layers h5 {
   font-size: 0.86rem;
   font-weight: 600;
